@@ -1,0 +1,1201 @@
+{
+  "game_title": "赤壁謀士",
+  "version": "1.0.0",
+  "total_acts": 5,
+  "total_cards": 30,
+  "initial_stats": {
+    "suspicion": 60,
+    "win_rate": 55
+  },
+  "death_thresholds": {
+    "suspicion_max": 100,
+    "win_rate_min": 0
+  },
+  "acts": [
+    {
+      "chapter_info": {
+        "chapter_id": "act_1",
+        "chapter_title": "第一章：蔣幹盜書（群英會暗潮）",
+        "background_asset": "bg_act1.webp"
+      },
+      "cards": [
+        {
+          "event_id": "1-1",
+          "event_title": "【北軍嘔吐】",
+          "chapter": "bg_act1.webp",
+          "character_asset": "char_05.webp",
+          "character_name": "曹操（漢丞相）",
+          "dialogue": "江風刺骨，帳外北軍嘔吐之聲此起彼伏，濃重的酸腐與藥草味混在一處。曹操按劍立於江畔，目光如鷹隼般掃過你那身不合時宜的河北舊儒衫：「軍中流言四起，言北人必死於水，主簿以為當如何？」",
+          "choices": {
+            "left": {
+              "text": "嚴刑彈壓，斬殺造謠者",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/sword_draw.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "寒風灌進喉嚨，耳邊全是軍棍悶響與士卒壓抑的嘔吐聲……我保住了腦袋，卻親手掐斷了這支大軍最後的魂。",
+                "historical_note": "【塵封檔案／原著註記】建安十三年冬，荊州大疫，曹軍北士不服水土，病死者什二三。史載曹操於赤壁「燒船自退」，實因疫病與水戰劣勢雙重崩潰。苛政雖能止謗，卻止不住血吸蟲與瘟疫。"
+              }
+            },
+            "right": {
+              "text": "建言暫緩操練，重金求醫",
+              "stat_changes": {
+                "suspicion": 5,
+                "win_rate": 5
+              },
+              "audio_sfx": "audio/card_slide_right.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "帳外許褚的鐵甲撞擊聲越來越近，丞相那雙細長的眼睛裡沒有半分溫度——我終究還是說得太多了。",
+                "historical_note": "【塵封檔案／原著註記】身為官渡舊降，在曹操面前展現超越本職的體恤與遠見，極易被視為「收買軍心」。曹操曾言「寧我負人」，對降臣的每一次善意建言，皆以最陰暗的政治動機度之。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "1-2",
+          "event_title": "【蔣幹自薦】",
+          "chapter": "bg_act1.webp",
+          "character_asset": "char_02.webp",
+          "character_name": "蔣幹（帳下幕賓）",
+          "dialogue": "燭火搖曳，九江名士蔣幹身著葛巾羽扇，撫掌大笑：「某與周公瑾乃總角之交，願憑三寸不爛之舌過江說降！」滿帳文武齊聲喝彩，唯獨曹操端起青銅爵，眼角餘光冷冷瞥向縮在角落的你。",
+          "choices": {
+            "left": {
+              "text": "附和眾人，讚子翼有蘇張之才",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/wine_cup.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "酒爵裡的倒影晃動著，我看著蔣幹意氣風發地走出大帳，卻彷彿看見兩顆人頭已高懸在轅門之上……",
+                "historical_note": "【塵封檔案／原著註記】《三國志》載蔣幹確曾受曹操之命過江見周瑜，周瑜僅笑而不言，使幹無從置喙。演義將此放大為「群英會反間計」，自腐儒踏上小舟那一刻，曹軍水師的命運便已注定。"
+              }
+            },
+            "right": {
+              "text": "暗諫周瑜非易與之輩，防其反間",
+              "stat_changes": {
+                "suspicion": 15,
+                "win_rate": 5
+              },
+              "audio_sfx": "audio/heartbeat_fast.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「你竟如此高看周郎？」丞相嘴角那抹笑意讓我如墜冰窟，冰冷的刀鋒貼上脖頸時，我才明白何為伴君如虎。",
+                "historical_note": "【塵封檔案／原著註記】曹操平生最忌下屬「長他人志氣，滅自己威風」。作為原袁紹帳下舊部，過度吹捧江東統帥周瑜，在多疑的梟雄眼中與「暗通款曲」無異，轅門梟首已是必然。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "1-3",
+          "event_title": "【群英會歸來】",
+          "chapter": "bg_act1.webp",
+          "character_asset": "char_03.webp",
+          "character_name": "曹操（漢丞相）",
+          "dialogue": "五更鼓響，蔣幹鞋履沾滿江泥，倉皇呈上一紙密信。曹操燭下展信，頓時雙目赤紅，手中青釭劍「嗆啷」出鞘半寸，劈碎案角：「蔡瑁、張允這兩個荊州降賊，竟敢與周瑜合謀獻孤首級！」",
+          "choices": {
+            "left": {
+              "text": "默然低頭，不發一言",
+              "stat_changes": {
+                "suspicion": -5,
+                "win_rate": -15
+              },
+              "audio_sfx": "audio/axe_chop.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "帳外傳來兩聲沉悶的刀斧落地聲，血腥氣順著帳簾縫隙鑽進來。我保住了沉默，卻再無人能教北軍駕船了。",
+                "historical_note": "【塵封檔案／原著註記】演義第四十五回，曹操中計立斬蔡瑁、張允，旋即悔悟卻已無可挽回。蔡、張二人深諳荊襄水戰之法，二人一死，曹軍八十萬水師瞬間淪為無頭蒼蠅，埋下赤壁慘敗最大伏筆。"
+              }
+            },
+            "right": {
+              "text": "指出書信筆跡過於工整，疑為偽造",
+              "stat_changes": {
+                "suspicion": 20,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/execution_gong.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "青釭劍的寒光在瞳孔中驟然放大，溫熱的血噴濺在案几的密信上——原來指出皇帝沒穿衣服的人，真的會死。",
+                "historical_note": "【塵封檔案／原著註記】《三國演義》評點家毛宗崗曾言「操之奸，乃奸於自負」。當眾點破曹操中計，等於直接羞辱統帥的智商。對於剛愎自用的梟雄而言，掩飾錯誤最快捷的方式，便是殺掉發現錯誤的人。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "1-4",
+          "event_title": "【水軍都督之命】",
+          "chapter": "bg_act1.webp",
+          "character_asset": "char_04.webp",
+          "character_name": "蔡瑁（荊州水軍都督）",
+          "dialogue": "帳外江濤拍岸，蔡瑁與張允身披重甲肅立帳下，神色惶恐不安。曹操手指輕叩虎符，壓低嗓音問你：「荊州新附，水師命脈盡繫於此二人之手。孤欲以毛玠、于禁代之，汝意下如何？」",
+          "choices": {
+            "left": {
+              "text": "言「降將之心，不可不防」",
+              "stat_changes": {
+                "suspicion": -15,
+                "win_rate": -15
+              },
+              "audio_sfx": "audio/chain_rattle.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "我看著毛玠生硬地抓起水軍令旗，戰船在江浪中劇烈搖晃，宛如一具正在緩緩下沉的巨大棺槨……",
+                "historical_note": "【塵封檔案／原著註記】曹魏名將毛玠、于禁皆為步騎宿將，素不習南方舟楫之利。以陸將統水師，政權雖穩，戰力卻十不存一。曹操在政治安全與軍事勝算之間，終究選擇了前者。"
+              }
+            },
+            "right": {
+              "text": "言「臨陣易帥，乃兵家大忌」",
+              "stat_changes": {
+                "suspicion": 15,
+                "win_rate": 15
+              },
+              "audio_sfx": "audio/suspicion_sting.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「河北降臣，倒替荊州降將說話？」曹操那句輕飄飄的反問，像一根毒針狠狠扎進了我的後心。",
+                "historical_note": "【塵封檔案／原著註記】漢末派系林立，曹操帳下分沛譙元老、潁川謀士與河北降將三大陣營。降將之間一旦出現任何聲援跡象，極易觸發主君對「降臣結黨」的致命猜忌。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "1-5",
+          "event_title": "【帳中夜話・試探】",
+          "chapter": "bg_act1.webp",
+          "character_asset": "char_05.webp",
+          "character_name": "曹操（漢丞相）",
+          "dialogue": "深夜四更，中軍大帳屏退左右，唯餘炭盆爆出幾點火星。曹操親手盛了一碗滾燙的羊羹推到你面前，笑意溫和卻深不見底：「汝本袁氏舊臣，今日孤與你推心置腹，視孤與本初孰優？」",
+          "choices": {
+            "left": {
+              "text": "盛讚丞相神武，貶袁紹多謀少斷",
+              "stat_changes": {
+                "suspicion": -15,
+                "win_rate": -5
+              },
+              "audio_sfx": "audio/bowl_clink.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "滾燙的羊羹灼傷了舌尖，我聽見自己滿口阿諛的聲音在空蕩的帳篷裡迴響——原來活著，就是把自己變成一條狗。",
+                "historical_note": "【塵封檔案／原著註記】官渡破袁後，曹操曾焚毀帳下與袁紹私通之書信以安人心，然其內心對袁氏舊部始終存有戒心。一味阿諛雖可暫保性命，卻也徹底喪失了作為謀士匡正決策的價值。"
+              }
+            },
+            "right": {
+              "text": "言「袁公好謀無斷，丞相能斷卻需防過剛」",
+              "stat_changes": {
+                "suspicion": 15,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/knife_slice.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "炭盆裡的火光猛地跳了一下，曹操臉上的笑容瞬間凝固，他伸手招了招，帳簾後轉出了許褚那張沒有表情的臉。",
+                "historical_note": "【塵封檔案／原著註記】歷史上荀彧、崔琰、許攸等名士，皆因在曹操功業鼎盛時直言「過剛易折」或恃才傲物而招致殺身之禍。帝王心術之中，「忠言」往往等同於「不敬」。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "1-6",
+          "event_title": "【章末定調・首戰試水】",
+          "chapter": "bg_act1.webp",
+          "character_asset": "char_06.webp",
+          "character_name": "張遼（前鋒大將）",
+          "dialogue": "黎明濃霧未散，三江口傳來急促鳴金聲。張遼甲冑沾滿水漬與黑煙，大步入帳單膝跪地：「江東水師船輕如箭，我軍大艦轉向遲鈍，首戰折損三千水卒！」曹操臉色鐵青，轉頭望向你。",
+          "choices": {
+            "left": {
+              "text": "請罪自責，歸咎於天時未至",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/war_horn_low.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "江面上飄來陣陣焦糊味與哀嚎聲，我伏在冰冷的木地板上磕頭請罪，卻清楚地聽見歷史的喪鐘已經敲響。",
+                "historical_note": "【塵封檔案／原著註記】史載建安十三年冬，曹軍與孫劉聯軍「戰於赤壁，大不利，引次江北」。北軍以陸戰思維駕馭巨艦，在長江急流中首戰即露敗象，若無根本性戰術變革，全軍覆沒只是時間問題。"
+              }
+            },
+            "right": {
+              "text": "連夜獻策，調整大船與艨艟編隊",
+              "stat_changes": {
+                "suspicion": 10,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/drum_beat.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "沙盤上的木製戰船剛擺出陣型，一隻鐵手便重重按在了我的肩膀上——「一介文吏，竟如此熟稔水戰兵法？」",
+                "historical_note": "【塵封檔案／原著註記】曹魏水軍編制分「樓船、鬥艦、艨艟、走舸」，以小護大本是水戰正道。然而在多疑的統帥眼中，一個自稱不通水戰的北方降臣突然獻出精妙水陣，唯有「早有預謀」可以解釋。"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "chapter_info": {
+        "chapter_id": "act_2",
+        "chapter_title": "第二章：草船借箭（大霧迷江）",
+        "background_asset": "bg_act2.webp"
+      },
+      "cards": [
+        {
+          "event_id": "2-1",
+          "event_title": "【江面起霧】",
+          "chapter": "bg_act2.webp",
+          "character_asset": "char_01.webp",
+          "character_name": "巡江校尉（水寨哨長）",
+          "dialogue": "三更梆子剛敲過，江面驟起濃霧，伸手不見五指，濕冷的江水氣味直往衣領裡鑽。巡江校尉滿身露水撞進中軍帳，甲葉嘩啦作響：「稟丞相！南岸江心隱有擂鼓吶喊之聲，似有大隊戰船逼近！」曹操披衣起身，目光如刀般剜向你。",
+          "choices": {
+            "left": {
+              "text": "建議緊閉水寨，切勿輕出",
+              "stat_changes": {
+                "suspicion": -5,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/gate_heavy_close.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "木柵門栓落下的悶響震得耳膜發疼，濃霧吞沒了江面，也把整座水寨變成了一口盲目的棺材。",
+                "historical_note": "【塵封檔案／原著註記】建安十三年冬，長江夜霧濃重，能見度不足數步。曹操「疑心重、不敢輕出」的防禦慣性，恰被諸葛亮精準算計，將整片江面的制空與偵察權拱手相讓。"
+              }
+            },
+            "right": {
+              "text": "主張派輕舟小隊入霧偵察",
+              "stat_changes": {
+                "suspicion": 10,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/oar_splash.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「深夜遣舟入霧，主簿是想替周郎引路嗎？」丞相低沉的笑聲貼著耳根響起，腰間佩劍已悄然出鞘半寸。",
+                "historical_note": "【塵封檔案／原著註記】在高度戒備的夜間水寨中，任何主張「放小船出營」的建議，在多疑統帥眼中都等同於「製造通敵接觸機會」。河北降臣的身份，讓每一次破格軍議都伴隨著殺身之禍。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "2-2",
+          "event_title": "【擂鼓逼寨】",
+          "chapter": "bg_act2.webp",
+          "character_asset": "char_02.webp",
+          "character_name": "毛玠（水軍副都督）",
+          "dialogue": "江心鼓聲如雷，吶喊聲震得樓船木板嗡嗡發顫，白茫茫的霧牆後彷彿藏著千軍萬馬。曹操親登高樓扶欄遠眺，寒風吹散他的鬢髮，眉頭緊鎖如鐵：「敵船借霧逼寨，莫非欲行夜襲？傳令水陸弓弩手備戰！」",
+          "choices": {
+            "left": {
+              "text": "言「江東必有伏兵，宜萬箭齊發震懾之」",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -20
+              },
+              "audio_sfx": "audio/arrow_volley_massive.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "數萬支羽箭化作黑雲撲進濃霧，卻聽不見半聲慘叫，只有密密麻麻的「噗噗」悶響——那是箭簇扎進草束的聲音！",
+                "historical_note": "【塵封檔案／原著註記】演義第四十六回，諸葛亮以二十隻草船受箭十餘萬支。漢末製箭工藝繁複，竹木羽翎皆需精工打磨，一夜之間白送十萬支重箭，無異於親自為敵軍補齊軍火庫。"
+              }
+            },
+            "right": {
+              "text": "言「霧重敵寡，虛張聲勢耳，切勿放箭」",
+              "stat_changes": {
+                "suspicion": 20,
+                "win_rate": 15
+              },
+              "audio_sfx": "audio/heartbeat_thump.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "曹操猛地回頭，那雙細長的眼睛死死盯著我：「隔著十里濃霧，汝何以知曉孔明虛實？」冷汗瞬間浸透了我的中衣。",
+                "historical_note": "【塵封檔案／原著註記】過度精準的戰場預判，往往會暴露「信息不對稱」的破綻。在曹操看來，一個未曾見過諸葛亮的北方文吏竟能洞悉其心計，唯有「暗通江東」才能解釋。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "2-3",
+          "event_title": "【火箭之議】",
+          "chapter": "bg_act2.webp",
+          "character_asset": "char_03.webp",
+          "character_name": "于禁（水軍副都督）",
+          "dialogue": "霧氣漸濃，江面敵船卻遲遲不退，鼓聲依舊刺耳。前哨偏將提著一桶桐油火把快步奔上樓船，抱拳高呼：「末將請命改用火箭射之！若能燒毀敵船，定叫江東水賊葬身魚腹！」火光映紅了半邊霧氣。",
+          "choices": {
+            "left": {
+              "text": "附議用火箭，求一舉焚敵",
+              "stat_changes": {
+                "suspicion": 5,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/fire_arrow_whoosh.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "江心驟然爆起二十團沖天火球，照亮了曹操陰晴不定的臉——他忽然覺得，我這介文吏比武將還要狠毒幾分。",
+                "historical_note": "【塵封檔案／原著註記】草船滿載乾草與青布幔，最懼火攻。歷史上曹操因求勝心切且防備大霧伏兵，未敢使用火箭；若強行以火破局，雖能重創孔明，卻也暴露了謀士的狠辣心機。"
+              }
+            },
+            "right": {
+              "text": "勸阻用火箭，恐火勢反噬己方木柵",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/wind_howl_cold.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "火把被一盆冷水澆滅，白煙嗆得我眼淚直流。霧散之後，對岸傳來的齊聲謝箭吶喊，比刀子還刮耳朵。",
+                "historical_note": "【塵封檔案／原著註記】曹軍烏林水寨多以木柵、蘆葦搭建，懼火本是常理。然而在戰場博弈中，過於謹慎的「自我設限」，往往成為放虎歸山的最佳藉口。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "2-4",
+          "event_title": "【箭矢清點】",
+          "chapter": "bg_act2.webp",
+          "character_asset": "char_04.webp",
+          "character_name": "軍需官（武庫主事）",
+          "dialogue": "天色微明，濃霧如潮水般退去，江東船隊早已揚帆遠遁。軍需官捧著竹簡帳冊跪在帳前，聲音抖得不成樣子：「稟……稟丞相，昨夜一戰，武庫箭矢耗損十餘萬支，前營弓弩手已無箭可用！」曹操臉色鐵青如死灰。",
+          "choices": {
+            "left": {
+              "text": "將責任推給江霧太濃與水軍將領",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/bamboo_scroll_drop.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "竹簡啪嗒一聲摔在地上，水軍將領們投來怨毒的眼神。我保住了脖子，卻聽見整座大營的軍心正在一寸寸裂開。",
+                "historical_note": "【塵封檔案／原著註記】官場卸責雖是自保常態，但在大戰前夕將過錯推給前線將領，只會加劇北軍步騎將領與荊州降卒之間的猜忌與內耗，令本就脆弱的指揮體系雪上加霜。"
+              }
+            },
+            "right": {
+              "text": "主動攬責，並請調荊州工匠連夜趕製箭矢",
+              "stat_changes": {
+                "suspicion": 10,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/hammer_anvil.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「主簿倒是對荊州工坊的底細一清二楚啊……」曹操慢條斯理地摩挲著玉扳指，眼神冷得像三九天的江水。",
+                "historical_note": "【塵封檔案／原著註記】荊州素有「武庫」之稱，劉表時期積攢了大量工匠與竹木資源。主動攬責雖能展現擔當，但隨口調度地方軍工資源，極易觸動主君對文官越權干政的敏感神經。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "2-5",
+          "event_title": "【帳中夜話・夢中殺人】",
+          "chapter": "bg_act2.webp",
+          "character_asset": "char_05.webp",
+          "character_name": "曹操（漢丞相）",
+          "dialogue": "夜深人靜，帳內僅點一盞孤燈，龍涎香混著淡淡的鐵鏽味。你捧著連夜核對的江防名冊輕步走近榻前，卻見和衣而臥的曹操猛然翻身，手中七星寶刀寒光一閃，睜眼厲喝：「何人敢近孤床榻？！」",
+          "choices": {
+            "left": {
+              "text": "驚恐跪地求饒，稱「小臣罪該萬死」",
+              "stat_changes": {
+                "suspicion": -15,
+                "win_rate": -5
+              },
+              "audio_sfx": "audio/sword_sheathe.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "額頭重重磕在冰涼的青磚上，鼻尖全是塵土味。頭頂傳來曹操一聲意味深長的嘆息，我知道，今晚這條命算是撿回來了。",
+                "historical_note": "【塵封檔案／原著註記】演義第七十二回載曹操「夢中好殺人」，實乃亂世梟雄防範刺客、震懾近臣的極端心理威懾術。在帝王的戲碼裡，扮演一個恐懼的庸人，往往比當一個清醒的智者更安全。"
+              }
+            },
+            "right": {
+              "text": "鎮定立於原處，言「丞相心憂天下，夜不能寐耳」",
+              "stat_changes": {
+                "suspicion": 15,
+                "win_rate": 5
+              },
+              "audio_sfx": "audio/evil_chuckle.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "曹操仰天大笑，收刀入鞘，可當他轉過身背對燭火時，帳外親衛的腳步聲卻無聲無息地圍了上來……",
+                "historical_note": "【塵封檔案／原著註記】看破不說破是官場鐵律。當面點破統帥的「偽裝」，無異於撕開梟雄最隱秘的防禦面具。當年楊修便是因屢次「猜中丞相心事」，最終招來雞肋之禍。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "2-6",
+          "event_title": "【章末定調・江東諜影】",
+          "chapter": "bg_act2.webp",
+          "character_asset": "char_06.webp",
+          "character_name": "細作頭目（黑衣斥候）",
+          "dialogue": "黎明前最黑暗的時刻，一名渾身濕透的黑衣細作被帶入帳中，嘴角還掛著血絲：「稟丞相，南岸周瑜與諸葛亮連日置酒高會，江邊卻暗中囤積了大量乾柴火油與輕舟！」曹操手指輕敲案几，轉頭問你下一步方略。",
+          "choices": {
+            "left": {
+              "text": "主張按兵不動，以大軍壓境耗死江東",
+              "stat_changes": {
+                "suspicion": -5,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/war_drum_distant.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "帳外又傳來士卒痛苦的呻吟聲，日子一天天拖過去，北軍的銳氣就像江水裡的鹽，悄無聲息地化光了。",
+                "historical_note": "【塵封檔案／原著註記】曹軍遠征千里、糧草轉運艱難且水土不服，最忌曠日持久的消耗戰。按兵不動看似穩健，實則給了孫劉聯軍從容佈置苦肉計與連環計的充足時間。"
+              }
+            },
+            "right": {
+              "text": "主張加強江防巡哨，嚴查南岸降卒與使者",
+              "stat_changes": {
+                "suspicion": 10,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/chain_lock.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「連南岸過來的使者都要嚴查？主簿莫非連孤的眼力都信不過？」曹操冷哼一聲，拂袖轉身。",
+                "historical_note": "【塵封檔案／原著註記】赤壁之戰中，黃蓋詐降與龐統獻計皆依賴「人員滲透」完成。嚴查江防雖能提前築起防火牆，卻也直接挑戰了曹操對自身識人之明的絕對自信。"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "chapter_info": {
+        "chapter_id": "act_3",
+        "chapter_title": "第三章：苦肉連環（黃蓋詐降與龐統獻計）",
+        "background_asset": "bg_act3.webp"
+      },
+      "cards": [
+        {
+          "event_id": "3-1",
+          "event_title": "【闞澤下書】",
+          "chapter": "bg_act3.webp",
+          "character_asset": "char_01.webp",
+          "character_name": "闞澤（東吳使者）",
+          "dialogue": "燭火猛地一跳，映出闞澤那張枯瘦卻鎮定自若的臉。他雙手高舉黃蓋的血字降書，嗓音在死寂的大帳裡格外刺耳：「公覆老將軍受周郎百般鞭撻，皮開肉綻，特遣某冒死獻糧船投誠！」曹操捏著帛書指節發白，眼角餘光卻冷冷掃向你。",
+          "choices": {
+            "left": {
+              "text": "言「周瑜年輕氣盛，黃蓋老臣受辱，降書可信」",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -15
+              },
+              "audio_sfx": "audio/paper_rustle.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "蠟封在燭火下融化，滴在我的手背上燙得鑽心——我順著丞相的心意點了頭，也親手為江東火船打開了水寨大門。",
+                "historical_note": "【塵封檔案／原著註記】演義第四十七回「闞澤密獻詐降書」。曹操自負多智，最喜敵營內訌。順應其傲慢心理雖能換取一時信任，卻也讓曹軍對黃蓋的「糧船」徹底撤除了戒備。"
+              }
+            },
+            "right": {
+              "text": "言「苦肉之計，古已有之，闞澤神色過於從容」",
+              "stat_changes": {
+                "suspicion": 15,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/heartbeat_thump.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「主簿這雙眼睛，倒比孤這雙看遍天下英雄的眼還要毒辣啊……」曹操皮笑肉不笑地放下帛書，帳外甲冑碰撞聲驟起。",
+                "historical_note": "【塵封檔案／原著註記】在多疑君主面前拆穿一場「順理成章的歸順」，往往會被曲解為「嫉賢妒能」或「阻撓大業」。河北降臣的卑微身份，讓你連說真話都帶著原罪。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "3-2",
+          "event_title": "【鳳雛來投】",
+          "chapter": "bg_act3.webp",
+          "character_asset": "char_02.webp",
+          "character_name": "龐統（鳳雛先生）",
+          "dialogue": "寒風掀開帳簾，濃眉黑面的龐統大步跨入，身上帶著一股江邊特有的魚腥與酒氣。他指著沙盤上劇烈搖晃的北軍戰艦模型，朗聲大笑：「大江風浪急，北士多嘔吐，若以鐵索將戰船三十、五十為一排連起，如履平地！」曹操聞言撫掌大笑。",
+          "choices": {
+            "left": {
+              "text": "拍手稱妙，讚龐士元真乃奇才",
+              "stat_changes": {
+                "suspicion": -15,
+                "win_rate": -20
+              },
+              "audio_sfx": "audio/iron_chain_heavy.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "水寨裡整夜響著鐵匠打鐵的叮噹聲，一根根兒臂粗的鐵索鎖死了戰船，也像絞索般套上了幾十萬北軍的脖子。",
+                "historical_note": "【塵封檔案／原著註記】演義第四十八回「宴長江曹操賦詩」。鐵索連舟確能緩解北人暈船之苦，卻徹底喪失了水戰最核心的「機動轉向」能力，將龐大艦隊變成了一座無法移動的浮動木城。"
+              }
+            },
+            "right": {
+              "text": "冒死進諫：「舟船相連，若敵以火攻，何以退之？」",
+              "stat_changes": {
+                "suspicion": 25,
+                "win_rate": 20
+              },
+              "audio_sfx": "audio/sword_draw.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "大帳內鴉雀無聲，曹操臉上的笑意瞬間凍成了冰霜——當著天下名士的面駁他顏面，我聽見了自己脖頸斷裂的聲音。",
+                "historical_note": "【塵封檔案／原著註記】原著中程昱亦曾提出「火攻之慮」，卻被曹操以「隆冬只有西北風，何來東南風」自信駁回。一介無名降吏敢當眾頂撞統帥與名士，在魏武眼中無異於「妖言惑眾」。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "3-3",
+          "event_title": "【連環之折衷】",
+          "chapter": "bg_act3.webp",
+          "character_asset": "char_03.webp",
+          "character_name": "蔣幹（帳下幕賓）",
+          "dialogue": "軍議散去，夜色深沉，唯餘炭盆裡松枝劈啪作響。曹操屏退眾將，獨留你與剛引薦龐統立功的蔣幹在側。他目光深沉地望著帳外黑沉沉的江水，低聲試探：「鳳雛之才確是不凡，然其畢竟來自江東，孤欲留他在營中參贊軍機，汝以為妥否？」",
+          "choices": {
+            "left": {
+              "text": "建議厚賞龐統，留其在營中參贊軍機",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/gold_coins.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "我看著龐統捧著金帛走進中軍機要大帳，他回頭瞥了我一眼，那眼神冷得像在看一具已經燒焦的屍體。",
+                "historical_note": "【塵封檔案／原著註記】留敵方說客於核心大營，等於將水寨布防、糧草屯積與士卒病疫虛實全盤暴露。在情報戰高度殘酷的漢末，一念之寬便是全軍覆沒的開端。"
+              }
+            },
+            "right": {
+              "text": "建議禮送龐統出營，只暗中採用其部分水寨佈防",
+              "stat_changes": {
+                "suspicion": 10,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/door_bolt.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「主簿這般急著趕走賢才，莫非是怕他搶了你的風頭？」曹操語氣平淡，卻讓我後背瞬間被冷汗浸透。",
+                "historical_note": "【塵封檔案／原著註記】曹操平生以「唯才是舉」自詡，最忌部下排擠新降名士。提出「禮送出營」雖能切斷江東間諜的情報網，卻也讓你背上了「妒賢嫉能、心胸狹隘」的惡名。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "3-4",
+          "event_title": "【鐵索活扣】",
+          "chapter": "bg_act3.webp",
+          "character_asset": "char_04.webp",
+          "character_name": "水軍工匠頭領（荊州老匠）",
+          "dialogue": "江風刺骨，水寨船塢火光衝天，數十名荊州老工匠正揮汗如雨地將大鐵釘砸入船舷鐵環。你趁著巡視之機走近船頭，只見鐵索一旦死釘便再無解開之法。工匠頭領抹了把臉上的黑灰，壓低聲音請示：「主簿大人，這連環鎖可要依軍令徹底釘死？」",
+          "choices": {
+            "left": {
+              "text": "嚴格遵照丞相軍令，死釘鐵索，絕不擅改",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -15
+              },
+              "audio_sfx": "audio/hammer_strike.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "最後一顆巨型鐵釘沒入橡木，發出沉悶的死響——我守住了軍法，也把這幾百艘戰船徹底焊死在了修羅場上。",
+                "historical_note": "【塵封檔案／原著註記】曹魏軍法森嚴，違令擅改軍械者皆斬。絕大多數基層官吏在「服從命令」與「預見災難」之間，都會選擇成為體制下安全卻盲目的螺絲釘。"
+              }
+            },
+            "right": {
+              "text": "暗命心腹工匠改為「機關活扣」，遇火一敲即斷",
+              "stat_changes": {
+                "suspicion": 20,
+                "win_rate": 20
+              },
+              "audio_sfx": "audio/metal_click.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "親兵的火把突然照亮了船舷邊暗藏的活扣插銷，許褚的大手如鐵鉗般扣住了我的喉嚨——欺瞞主帥，死罪難逃！",
+                "historical_note": "【塵封檔案／原著註記】私改軍械在漢代軍律中等同於「謀逆通敵」。即便動機是為大軍留一線生機，一旦在戰前暴露，在多疑統帥眼中便是「準備臨陣倒戈、放走敵船」的鐵證。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "3-5",
+          "event_title": "【帳中夜話・橫槊賦詩】",
+          "chapter": "bg_act3.webp",
+          "character_asset": "char_05.webp",
+          "character_name": "曹操（漢丞相）",
+          "dialogue": "月明星稀，烏鵲南飛。大江樓船上燈火通明，酒香四溢。曹操飲至酣處，手執丈八長槊立於船頭，放聲高歌《短歌行》。忽然揚州刺史劉馥醉醺醺起身道：「月明星稀，烏鵲南飛，此不吉之言也！」曹操臉色驟變，挺槊便刺，酒席瞬間大亂！",
+          "choices": {
+            "left": {
+              "text": "起立敬酒，解圍道：「此乃江東群臣無主之兆也！」",
+              "stat_changes": {
+                "suspicion": -15,
+                "win_rate": 5
+              },
+              "audio_sfx": "audio/wine_cup_clink.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "長槊鋒刃擦著劉馥的咽喉停住，曹操仰天大笑，酒水灑了我一臉——在虎口下討生活，有時候一句巧言比十萬大軍還管用。",
+                "historical_note": "【塵封檔案／原著註記】演義第四十八回，曹操酒後槊刺劉馥，次日酒醒方悔。在帝王情緒失控的生死一線間，巧妙將「凶兆」曲解為「敵軍之凶」，正是古代頂尖幕僚的保命絕學。"
+              }
+            },
+            "right": {
+              "text": "低頭飲酒，不發一言，任由曹操發作",
+              "stat_changes": {
+                "suspicion": 5,
+                "win_rate": -5
+              },
+              "audio_sfx": "audio/spear_thrust.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "劉馥的鮮血濺在甲板上，熱氣騰騰。曹操喘著粗氣掃視滿座賓客，目光在我低垂的頭頂停留了整整三息。",
+                "historical_note": "【塵封檔案／原著註記】「明哲保身」在暴怒的統帥面前未必安全。當滿座皆驚、唯獨你冷眼旁觀時，多疑的君主只會認為你「心懷怨望、暗自冷笑」。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "3-6",
+          "event_title": "【章末定調・冬至將近】",
+          "chapter": "bg_act3.webp",
+          "character_asset": "char_06.webp",
+          "character_name": "程昱（軍師祭酒）",
+          "dialogue": "時至建安十三年十一月中旬，江風冷得像刀子割肉。大帳內沙盤密布，大軍蓄勢待發，只待黃蓋「糧船」前來投降，便可一舉渡江踏平柴桑。老謀士程昱捋著花白鬍鬚，眉頭緊鎖地看向你：「大軍雲集水寨，輜重火油皆囤於前營，主簿以為最後還需如何處置？」",
+          "choices": {
+            "left": {
+              "text": "建議全軍備足火油乾柴，準備渡江後焚毀柴桑",
+              "stat_changes": {
+                "suspicion": -5,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/fire_crackle.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "一桶桶刺鼻的猛火油被搬上了前鋒戰船，空氣裡瀰漫著令人窒息的燥熱——我們親手把整座水寨堆成了一座巨大的火藥桶。",
+                "historical_note": "【塵封檔案／原著註記】曹軍原想以火攻焚毀江東水寨，卻將大量火油、乾柴與連環戰船集中囤積於北岸前營，一旦敵軍火船先至，己方軍資反而成了助燃的催命符。"
+              }
+            },
+            "right": {
+              "text": "建議疏散後營輜重，只留精銳前鋒待命",
+              "stat_changes": {
+                "suspicion": 10,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/marching_feet.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「大戰未啟便先慮敗退，主簿是在動搖我軍心嗎？」曹操冷冷合上兵書，燭火將他的影子拉得像一頭擇人而噬的巨獸。",
+                "historical_note": "【塵封檔案／原著註記】兵法云「未慮勝，先慮敗」，然在八十萬大軍壓境、主帥志得意滿之際提出「疏散輜重」，極易被視為「畏敵怯戰」甚至「暗中轉移軍資」。"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "chapter_info": {
+        "chapter_id": "act_4",
+        "chapter_title": "第四章：七星借風（東南風起・火燒赤壁）",
+        "background_asset": "bg_act4.webp"
+      },
+      "cards": [
+        {
+          "event_id": "4-1",
+          "event_title": "【觀星異象】",
+          "chapter": "bg_act4.webp",
+          "character_asset": "char_01.webp",
+          "character_name": "隨軍司天監吏（觀星官）",
+          "dialogue": "冬至夜色詭異，原本割臉的凜冽西北風竟悄無聲息地歇了。營帳旌旗垂落，江面水氣悶熱翻湧，星斗在薄霧中搖晃如鬼火。你走出中軍帳仰觀天象，嗅到一絲不屬於隆冬的潮濕土腥氣——這是大風暴將至的死寂。",
+          "choices": {
+            "left": {
+              "text": "只當是尋常冬夜無風，回帳安歇",
+              "stat_changes": {
+                "suspicion": -5,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/tent_flap_close.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "我吹熄了案頭的油燈，鑽進冰冷的被褥裡，聽著江水拍打船板的悶響，卻不知那正是死神叩門的節奏。",
+                "historical_note": "【塵封檔案／原著註記】長江中游冬至前後偶因氣旋過境出現短暫東南風，屬罕見氣象突變。北軍將士久居旱地，無人識得江漢季風異象，白白錯失了最後的防火預警窗口。"
+              }
+            },
+            "right": {
+              "text": "連夜闖帳面聖，警告「嚴冬恐有東南風暴」",
+              "stat_changes": {
+                "suspicion": 20,
+                "win_rate": 15
+              },
+              "audio_sfx": "audio/laughter_thunder.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "曹操仰天大笑，聲震屋瓦：「冬至一陽生，安得東南風？汝這河北降卒莫非瘋魔了！」笑聲戛然而止時，寒光已至咽喉。",
+                "historical_note": "【塵封檔案／原著註記】演義第四十九回載曹操聽聞東南風之說時嗤之以鼻。在缺乏現代氣象學的時代，違背常識的預言往往被統帥視為「巫蠱妖言」或「動搖軍心」的謀逆重罪。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "4-2",
+          "event_title": "【東南風起】",
+          "chapter": "bg_act4.webp",
+          "character_asset": "char_02.webp",
+          "character_name": "曹操（漢丞相）",
+          "dialogue": "三更梆子剛落，狂風驟起，旗幟獵獵作響，竟真是猛烈無比的東南風！暖濕的江風捲起火星撲在樓船甲板上，曹操披髮赤足衝出艙門，死死抓著船欄大驚失色，猛地回頭將如刀的目光釘在你身上！",
+          "choices": {
+            "left": {
+              "text": "立刻跪稱「丞相洪福齊天，此乃天助我軍渡江」",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -20
+              },
+              "audio_sfx": "audio/wind_gale_roar.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "額頭貼在被狂風吹得發顫的木板上，我聽見曹操暢快的大笑聲順風飄向江心——那一刻，我們所有人都成了瞎子。",
+                "historical_note": "【塵封檔案／原著註記】風向決定火攻生死。東南風一起，火勢便從南岸直撲北岸烏林曹營。奸臣式的阿諛奉承徹底麻痺了最高統帥的危機感，讓數十萬大軍在毫無防備中迎來滅頂之災。"
+              }
+            },
+            "right": {
+              "text": "大喝「風向助吳不助魏！快傳令水寨戒備火攻！」",
+              "stat_changes": {
+                "suspicion": 15,
+                "win_rate": 20
+              },
+              "audio_sfx": "audio/alarm_gong_urgent.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "鳴金警報響徹雲霄，曹操卻在狂風中陰森森地盯著我：「你算得這麼準，莫非與那南屏山上的妖道是一夥的？」",
+                "historical_note": "【塵封檔案／原著註記】當你的預言精準應驗時，多疑的君主不會感激你的先見之明，反而會本能地推演你與敵軍之間是否存在「情報勾結」。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "4-3",
+          "event_title": "【黃蓋火船】",
+          "chapter": "bg_act4.webp",
+          "character_asset": "char_03.webp",
+          "character_name": "程昱（軍師祭酒）",
+          "dialogue": "江面黑浪翻滾，二十艘掛著青龍牙旗的糧船乘風破浪疾馳而來。老謀士程昱伏在船舷邊瞳孔驟縮，嗓音嘶啞地揪住你的衣袖：「不對！糧船滿載必深沉，那船吃水極輕、去勢如箭，定是詐降！快稟丞相攔截！」",
+          "choices": {
+            "left": {
+              "text": "謹遵丞相「迎降」之令，靜候黃蓋靠岸",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -25
+              },
+              "audio_sfx": "audio/ship_crash_explosion.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "距離水寨二里處，二十艘「糧船」同時炸出沖天火柱，硫磺與硝石的烈焰如巨龍般吞沒了整片江面！",
+                "historical_note": "【塵封檔案／原著註記】演義第四十九回，黃蓋以赤壁走舸二十艘，內裝乾柴蘆葦、灌以魚油，外罩青布幔，距曹寨二里同時點火，借東南烈風直撞連環大艦，曹軍水寨瞬間化為煉獄。"
+              }
+            },
+            "right": {
+              "text": "越權下令弓弩手與投石車立刻遠距射擊「降船」",
+              "stat_changes": {
+                "suspicion": 25,
+                "win_rate": 25
+              },
+              "audio_sfx": "audio/catapult_fire_volley.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "燃燒的火油罐砸穿了黃蓋的先鋒船，身後卻傳來曹操冰冷的聲音：「一介主簿，竟敢替孤傳令三軍？許褚，拿下！」",
+                "historical_note": "【塵封檔案／原著註記】在軍權高度集中的曹魏大營，未經主帥授權擅自調動弓弩與霹靂車，視同「矯詔奪兵權」。即便此舉救了全軍性命，在梟雄眼中也是不可饒恕的越界死罪。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "4-4",
+          "event_title": "【火勢蔓延】",
+          "chapter": "bg_act4.webp",
+          "character_asset": "char_04.webp",
+          "character_name": "張遼（前鋒大將）",
+          "dialogue": "火借風勢，濃煙蔽日，數十丈高的火舌舔舐著帆索，燒焦的皮肉味與戰馬悲鳴撕裂夜空。水寨木柵連片坍塌，北軍士卒哭嚎著跳入冰冷的江水自相踐踏。張遼滿臉黑灰、甲冑冒煙，提刀衝到你與曹操身前大吼：「火勢已起，如何處置？！」",
+          "choices": {
+            "left": {
+              "text": "勸曹操立刻棄船登岸，保命為上",
+              "stat_changes": {
+                "suspicion": -15,
+                "win_rate": -15
+              },
+              "audio_sfx": "audio/fire_roar_scream.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "小舟在火海邊緣劇烈顛簸，身後是幾十萬北軍在烈焰中掙扎的剪影，整座長江都被燒成了血紅色。",
+                "historical_note": "【塵封檔案／原著註記】演義載張遼駕小舟救曹操登岸，曹軍水師全軍覆沒，死者不計其數。棄船雖能保全統帥性命，卻也宣告了北方帝國統一江東水師力量的徹底破產。"
+              }
+            },
+            "right": {
+              "text": "請命親率督戰隊砍斷連環鎖（或啟動活扣），組織反擊",
+              "stat_changes": {
+                "suspicion": 10,
+                "win_rate": 15
+              },
+              "audio_sfx": "audio/metal_axe_clang.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "滾燙的鐵索燙爛了我的掌心，當最後一截燃燒的戰船被推入江心時，岸上親衛看我的眼神卻像在看一頭怪物。",
+                "historical_note": "【塵封檔案／原著註記】在絕境中展現出超越武將的冷酷決斷力，雖能搶救出半壁殘存艦隊，卻也讓多疑的君主看清了你「絕非池中之物」的真正底色。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "4-5",
+          "event_title": "【帳中夜話・火海對視】",
+          "chapter": "bg_act4.webp",
+          "character_asset": "char_05.webp",
+          "character_name": "曹操（漢丞相）",
+          "dialogue": "烏林岸邊殘垣斷壁，衝天火光將半邊夜空映得血紅，焦臭味嗆得人無法呼吸。曹操甲冑熏黑、冠纓盡斷，猛地拔出倚天劍「咔嚓」一聲劈斷身前焦木案角，雙目赤紅如野獸般死死盯著你：「孤今日之敗，天意乎？人謀乎？！」",
+          "choices": {
+            "left": {
+              "text": "言「天意難違，非戰之罪也」",
+              "stat_changes": {
+                "suspicion": -15,
+                "win_rate": -5
+              },
+              "audio_sfx": "audio/wood_chop_crack.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "曹操握劍的手微微顫抖，隨即長嘆一聲將劍插回劍鞘——我給足了這位敗軍之將體面，也磨平了他的鬥志。",
+                "historical_note": "【塵封檔案／原著註記】項羽烏江自刎前亦言「此天之亡我，非戰之罪也」。將人禍歸咎於天命，是敗軍統帥最舒適的心理麻醉劑，卻也讓大軍徹底喪失了復盤反撲的血性。"
+              }
+            },
+            "right": {
+              "text": "言「非天意，乃丞相輕敵、小臣諫言不力之過」",
+              "stat_changes": {
+                "suspicion": 15,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/sword_hum_tense.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "倚天劍的鋒刃冰冷地貼在我的鎖骨上，鮮血順著衣領往下淌——在梟雄最狼狽的時刻撕開他的傷疤，無異於尋死。",
+                "historical_note": "【塵封檔案／原著註記】歷史上曹操赤壁敗退後曾言「若奉孝（郭嘉）在，不使孤至此」。他可以自己承認錯誤，卻絕不容許一個河北降臣當面指責他「輕敵致敗」。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "4-6",
+          "event_title": "【章末定調・退路抉擇】",
+          "chapter": "bg_act4.webp",
+          "character_asset": "char_06.webp",
+          "character_name": "許褚（虎衛軍統領）",
+          "dialogue": "烏林大營已成一片焦土，江面喊殺聲震天，周瑜、劉備大軍已乘勝渡江追殺而至。敗軍如潮水般向北潰逃，馬蹄踏碎了滿地殘甲。許褚渾身浴血護在馬前，指著前方岔路口嘶吼：「丞相！南郡大路平坦，華容道泥濘難行，走哪一條？！」曹操勒馬望向你。",
+          "choices": {
+            "left": {
+              "text": "建議走大路退往南郡，穩妥撤軍",
+              "stat_changes": {
+                "suspicion": -5,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/horse_gallop_crowd.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "大路兩旁密林中突然萬箭齊發，趙雲的白馬銀槍與張飛的丈八蛇矛如鬼魅般殺出——最穩妥的路，往往是敵人算死你的絕路！",
+                "historical_note": "【塵封檔案／原著註記】演義第五十回「諸葛亮智算華容」，大路雖平坦卻早有趙雲、張飛兩路重兵埋伏截殺，若全軍循大路撤退，殘兵敗將必被江東與劉備聯軍徹底包餃子殲滅。"
+              }
+            },
+            "right": {
+              "text": "建議走「華容道」小路，兵行險著",
+              "stat_changes": {
+                "suspicion": 10,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/mud_squelch_march.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「放著平坦大路不走，偏要鑽進這泥濘死地，主簿究竟安的什麼心？」曹操在火光中回頭冷笑，殺意已決。",
+                "historical_note": "【塵封檔案／原著註記】華容道地處雲夢澤邊緣，冬季沼澤泥濘、道路狹窄。在生死逃亡關頭力主棄大路而入險地，雖能避開主力伏擊，卻也極易被疑心病重的統帥懷疑「引軍入甕」。"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "chapter_info": {
+        "chapter_id": "act_5",
+        "chapter_title": "第五章：華容退兵（絕地反殺・改寫歷史）",
+        "background_asset": "bg_act5.webp"
+      },
+      "cards": [
+        {
+          "event_id": "5-1",
+          "event_title": "【曹操三笑】",
+          "chapter": "bg_act5.webp",
+          "character_asset": "char_01.webp",
+          "character_name": "張遼（前鋒大將）",
+          "dialogue": "殘火未熄，寒霧鎖住狹窄的華容道口，焦土與泥腥味混作一團。眾將甲冑熏黑、疲憊不堪地喘著粗氣，唯獨曹操勒住絕影馬，仰天大笑三次：「周瑜無謀，諸葛亮少智！」笑聲在山谷間迴盪刺耳，張遼臉色微變，側目望向緊隨馬側的你。",
+          "choices": {
+            "left": {
+              "text": "附和曹操大笑，讚丞相神機妙算",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/laughter_echo_crow.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "我的笑聲剛混進眾人的馬屁聲裡，山坡密林中便炸開一聲驚天砲響——原來烏鴉嘴真的會召來死神。",
+                "historical_note": "【塵封檔案／原著註記】演義第五十回「諸葛亮智算華容」，曹操三笑引出趙雲、張飛與關羽三路伏兵。敗軍之際最忌盲目樂觀，隨聲附和無異於親手拆除全軍最後的戒備。"
+              }
+            },
+            "right": {
+              "text": "低聲提醒：「兵不厭詐，小路狹窄，恐有重將把守」",
+              "stat_changes": {
+                "suspicion": 10,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/armor_clank_ready.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "曹操的笑聲像被刀切斷般戛然而止，他低頭俯視著我，那雙赤紅的眼睛裡閃過一絲陰冷的殺意。",
+                "historical_note": "【塵封檔案／原著註記】統帥大笑是為強行提振崩潰的士氣。在主君刻意營造狂態以掩飾狼狽時潑冷水，雖能喚醒猛將備戰，卻也直接刺痛了梟雄脆弱的自尊。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "5-2",
+          "event_title": "【泥濘填路】",
+          "chapter": "bg_act5.webp",
+          "character_asset": "char_02.webp",
+          "character_name": "許褚（虎衛軍統領）",
+          "dialogue": "冬雨後的華容道泥濘及膝，戰馬陷在爛泥裡悲鳴打滑，身後追兵的喊殺聲如潮水般逼近。曹操目露凶光，抽出馬鞭指著路旁哀嚎的老弱傷兵喝令：「命傷殘者背負草束填路，大軍踏之而過！」寒風中，傷兵絕望的哭喊撕裂夜空。",
+          "choices": {
+            "left": {
+              "text": "默許此舉，催促大軍加速逃命",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -15
+              },
+              "audio_sfx": "audio/mud_trample_groan.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "戰馬鐵蹄踩碎了同袍的肋骨，泥水混著鮮血濺上我的官袍——那一刻我看見前排士卒眼裡的光徹底熄滅了。",
+                "historical_note": "【塵封檔案／原著註記】演義載華容道泥濘難行，曹軍踩踏老弱填路，死者無數。為求速逃而自殘同袍，雖能暫保統帥性命，卻徹底摧毀了軍隊賴以死戰的最後一絲凝聚力。"
+              }
+            },
+            "right": {
+              "text": "勸阻踐踏傷兵，改命騎兵下馬推車、與士卒同甘共苦",
+              "stat_changes": {
+                "suspicion": 15,
+                "win_rate": 15
+              },
+              "audio_sfx": "audio/cart_wheel_push.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「好一個愛兵如子的主簿！」曹操冷笑一聲，許褚的鐵拳已重重砸在我的後腦——在曹營，收買軍心比戰敗更該死。",
+                "historical_note": "【塵封檔案／原著註記】公然修改主帥軍令並展現仁德，在多疑的梟雄眼中等同於「邀買人心、圖謀不軌」。唯有將猜忌壓至極低者，方能承受這份凝聚死戰之心的代價。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "5-3",
+          "event_title": "【關羽橫刀】",
+          "chapter": "bg_act5.webp",
+          "character_asset": "char_03.webp",
+          "character_name": "關羽（漢壽亭侯）",
+          "dialogue": "一聲號砲震落樹梢殘雪，五百校刀手如鐵壁般排開山坡。關羽手提青龍偃月刀，赤兔馬噴吐白氣，丹鳳眼微瞇著俯視狼狽不堪的曹軍，刀鋒在寒光中泛著冷冽殺氣。曹軍上下皆面如土色，曹操握韁的手微微發抖，低聲問你：「雲長擋道，如何是好？」",
+          "choices": {
+            "left": {
+              "text": "建議曹操親自上前，以昔日「重恩」打動關羽放行",
+              "stat_changes": {
+                "suspicion": -15,
+                "win_rate": -15
+              },
+              "audio_sfx": "audio/horse_neigh_sad.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "看著一代梟雄在馬背上低頭作揖乞活，我忽然明白，就算活著走出這條泥溝，我們也再無力渡江了。",
+                "historical_note": "【塵封檔案／原著註記】演義第五十回「關雲長義釋曹操」，曹操以昔日封侯賜金之恩動搖關羽軍心。此舉雖符合原著逃生路徑，卻也讓曹軍在戰略與氣勢上徹底淪為敗軍之犬。"
+              }
+            },
+            "right": {
+              "text": "獻計「示弱誘敵」：假意乞降，實則暗調伏兵包抄關羽退路",
+              "stat_changes": {
+                "suspicion": 20,
+                "win_rate": 20
+              },
+              "audio_sfx": "audio/blade_unsheathe_sharp.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「連關雲長這等義薄雲天之人都能被你算計……」曹操看著我佈置伏兵的背影，眼神裡的寒意比青龍刀還要刺骨。",
+                "historical_note": "【塵封檔案／原著註記】關羽平生「傲上而不忍下」，最重信義與顏面。利用敵將的道德高地設下反殺陷阱，雖是逆轉乾坤的毒計，卻也讓主君見識了你深不可測的陰狠。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "5-4",
+          "event_title": "【生擒雲長】",
+          "chapter": "bg_act5.webp",
+          "character_asset": "char_04.webp",
+          "character_name": "徐晃（平寇將軍）",
+          "dialogue": "關羽果真念及許都舊情，勒馬長嘆猶豫不決！就在青龍刀垂落的瞬間，張遼、徐晃率死士從兩翼密林暴起殺出，鐵鉤與套馬索如暴雨般罩向赤兔馬！徐晃策馬狂奔至陣前高呼：「丞相！關羽已入網中，殺還是擒？！」曹操目光驟然轉向你。",
+          "choices": {
+            "left": {
+              "text": "勸曹操「放關羽一馬，留作日後離間孫劉之棋」",
+              "stat_changes": {
+                "suspicion": -10,
+                "win_rate": -10
+              },
+              "audio_sfx": "audio/wind_whistle_hollow.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "赤兔馬如一團赤火衝破包圍圈絕塵而去，我聽見身後將士們齊聲發出了一聲壓抑已久的失望長嘆。",
+                "historical_note": "【塵封檔案／原著註記】縱虎歸山乃兵家大忌。歷史上關羽鎮守荊州十餘年，始終是曹魏南線最大心腹之患；在絕佳的合圍瞬間手軟，無異於親手放走了改寫天下大勢的鑰匙。"
+              }
+            },
+            "right": {
+              "text": "高呼「今日不斬關羽，更待何時！擒關羽則荊州唾手可得！」",
+              "stat_changes": {
+                "suspicion": 15,
+                "win_rate": 20
+              },
+              "audio_sfx": "audio/heavy_net_capture.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "關羽被五花大綁押過陣前時，曹操沒有看那位名震天下的武聖，而是死死盯著我——他怕下一個入網的就是他自己。",
+                "historical_note": "【塵封檔案／原著註記】關羽乃劉備集團核心支柱，一旦被擒或被斬，荊州防線將瞬間崩潰。然而，當一介文吏在戰場上展現出比武將更冷血的殺伐決斷時，君臣之間的信任也走到了懸崖邊緣。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "5-5",
+          "event_title": "【帳中夜話・最終凝視】",
+          "chapter": "bg_act5.webp",
+          "character_asset": "char_05.webp",
+          "character_name": "曹操（漢丞相）",
+          "dialogue": "華容道危機已解，北軍重整旗鼓紮下大營。夜深人靜，臨時中軍大帳內炭火噼啪作響，曹操用白絹慢條斯理地擦拭著倚天劍上的血漬，最後一次抬眼凝視著你，聲音低沉如鬼魅：「此次赤壁之役，微先生之力，孤幾為周郎所擒。然先生之智，令孤亦覺心驚……」",
+          "choices": {
+            "left": {
+              "text": "解下官印匍匐於地：「臣本袁氏降卒，蒙丞相不殺之恩，今願辭官歸隱田園」",
+              "stat_changes": {
+                "suspicion": -25,
+                "win_rate": -5
+              },
+              "audio_sfx": "audio/seal_drop_wood.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "青銅官印砸在木案上發出一聲脆響，我把頭深深埋進塵埃裡——我放棄了青史留名的機會，卻保住了這顆隨時會落地的腦袋。",
+                "historical_note": "【塵封檔案／原著註記】功高震主者，唯有自污或交權方能善終。當年范蠡泛舟五湖、張良辟穀從赤松子游，皆因深諳「狡兔死，走狗烹」的帝王鐵律。"
+              }
+            },
+            "right": {
+              "text": "昂首直視曹操：「臣之智，皆為丞相一統天下所用！願隨丞相揮師南下，踏平江東！」",
+              "stat_changes": {
+                "suspicion": 15,
+                "win_rate": 15
+              },
+              "audio_sfx": "audio/sword_blade_ring.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "倚天劍入鞘的「嗆啷」聲格外清脆，帳外許褚的腳步聲無聲無息地貼近了帳簾——原來在勝利前夕被秘密處決，連個罪名都不需要。",
+                "historical_note": "【塵封檔案／原著註記】當謀士的智謀已經超越統帥的掌控邊界時，繼續留在權力中心便是一種原罪。魏武帝一生愛才亦殺才，荀彧、楊修、許攸皆死於「太過聰明」四字。"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "5-6",
+          "event_title": "【終章結算・長江拂曉】",
+          "chapter": "bg_act5.webp",
+          "character_asset": "char_06.webp",
+          "character_name": "張遼（前鋒大將）",
+          "dialogue": "黎明破曉，長江水波在朝陽下泛起萬道金光，寒霧盡散。重整旗鼓的北方水陸大軍列陣北岸，戰鼓如雷霆般滾過江面，無數旌旗獵獵指向南岸柴桑。張遼按劍立於樓船船頭，回首向你抱拳一禮：「大軍已備，請主簿定最後進軍方略！」",
+          "choices": {
+            "left": {
+              "text": "輔佐丞相穩紮穩打，步步為營吞併江東",
+              "stat_changes": {
+                "suspicion": -5,
+                "win_rate": 5
+              },
+              "audio_sfx": "audio/war_drum_triumph.mp3",
+              "instant_death": false,
+              "death_condition": "win_rate <= 0",
+              "memory_fragment": {
+                "last_words": "萬艦齊發的號角聲震碎了長江的晨霧，我看著南岸漸漸清晰的柴桑城郭，知道這場必敗的死局終於被我親手改寫。",
+                "historical_note": "【塵封檔案／原著註記】建安十三年冬，歷史在此分岔。曹軍以絕對實力穩步推進，孫權被迫稱臣納貢，劉備遠遁西川，三國鼎立未及成形便已落幕，天下重歸一統。"
+              }
+            },
+            "right": {
+              "text": "獻策火速奇襲柴桑，不給孫劉喘息之機",
+              "stat_changes": {
+                "suspicion": 5,
+                "win_rate": 10
+              },
+              "audio_sfx": "audio/victory_horn_epic.mp3",
+              "instant_death": false,
+              "death_condition": "suspicion >= 100",
+              "memory_fragment": {
+                "last_words": "「兵貴神速，不給周郎半點喘息！」我握緊拳頭望向燃燒的朝霞，身旁丞相大笑著拍了拍我的肩膀，那力道重得像在丈量我的骨頭。",
+                "historical_note": "【塵封檔案／原著註記】以雷霆之勢橫掃江東，創下漢末最快一統戰績。你獲封列侯、名垂青史，只是從今往後，相府門前日夜巡邏的虎衛軍，再也沒有離開過你的視線。"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

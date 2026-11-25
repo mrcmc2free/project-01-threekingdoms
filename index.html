@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Loading...</title>
+  <style>
+    :root {
+      --bg-void: #0d0c0b;
+      --bg-card: #221d18;
+      --bg-card-inner: #2c251e;
+      --border-gold: #8c6d46;
+      --border-dim: #3d3328;
+      --text-primary: #ede4d3;
+      --text-secondary: #a89984;
+      --text-accent: #d4a359;
+      --danger-red: #b8332a;
+      --shadow-heavy: 0 22px 50px rgba(0, 0, 0, 0.78);
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Times New Roman", serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* 背景視差層 */
+    #bg-layer {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      z-index: 0;
+      transition: transform 0.15s ease-out;
+      pointer-events: none;
+    }
+
+    #bg-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+      filter: contrast(1.08) saturate(0.88);
+    }
+
+    #bg-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #2a2118 0%, #14110e 65%, #090807 100%);
+    }
+    #bg-fallback.active { display: flex; }
+
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 25%, rgba(9, 8, 7, 0.88) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #danger-pulse {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      transition: box-shadow 0.4s ease;
+    }
+    #danger-pulse.critical { animation: pulseVignette 1.6s infinite ease-in-out; }
+    @keyframes pulseVignette {
+      0%, 100% { box-shadow: inset 0 0 65px rgba(184, 51, 42, 0.18); }
+      50% { box-shadow: inset 0 0 120px rgba(184, 51, 42, 0.48); }
+    }
+
+    /* 頂部 HUD */
+    header.hud-top {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 520px;
+      padding: 14px 18px 10px;
+      background: linear-gradient(180deg, rgba(18, 15, 12, 0.96) 0%, rgba(18, 15, 12, 0.72) 85%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hud-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+    }
+
+    .hud-title-group { display: flex; align-items: center; gap: 8px; }
+
+    .game-badge {
+      padding: 2px 8px;
+      border: 1px solid var(--border-gold);
+      color: var(--text-accent);
+      font-size: 0.75rem;
+      border-radius: 2px;
+      background: rgba(212, 163, 89, 0.08);
+    }
+
+    .hud-actions { display: flex; gap: 8px; }
+
+    @media (max-width: 380px) {
+      .hud-actions { gap: 4px; }
+      .hud-actions .icon-btn { padding: 4px 5px; font-size: 0.68rem; }
+      .hud-title-group { gap: 4px; }
+    }
+
+    .icon-btn {
+      background: rgba(34, 29, 24, 0.9);
+      border: 1px solid var(--border-dim);
+      color: var(--text-primary);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-family: var(--font-sans);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--border-gold); background: #2e2720; }
+
+    #stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 12px;
+      padding: 6px 12px;
+      background: rgba(24, 21, 18, 0.85);
+      border: 1px solid var(--border-dim);
+      border-radius: 4px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-gauge { position: relative; width: 42px; height: 42px; }
+    .stat-icon-bg, .stat-icon-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .stat-icon-bg { color: #3a3128; }
+    .stat-icon-fill { color: var(--text-primary); transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease; }
+    .stat-item.warn-danger .stat-icon-fill { color: var(--danger-red); }
+    .stat-label { font-size: 0.74rem; color: var(--text-secondary); letter-spacing: 0.06em; }
+
+    /* 中央決策舞台 */
+    main.stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 20px 14px;
+      gap: 12px;
+    }
+
+    .chapter-banner {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-accent);
+      letter-spacing: 0.12em;
+      padding: 3px 12px;
+      border-bottom: 1px solid rgba(140, 109, 70, 0.35);
+    }
+
+    .dialogue-box {
+      width: 100%;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6px 8px;
+    }
+
+    .event-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-accent);
+      margin-bottom: 6px;
+      letter-spacing: 0.1em;
+    }
+
+    .dialogue-text {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--text-primary);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .card-arena {
+      position: relative;
+      width: 286px;
+      height: 368px;
+      perspective: 1000px;
+      margin: 2px 0;
+    }
+
+    .card-deck-base {
+      position: absolute;
+      inset: 0;
+      background: #171310;
+      border: 1px solid var(--border-dim);
+      border-radius: 14px;
+      transform: scale(0.96) translateY(8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .swipe-card {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-card);
+      border: 2px solid var(--border-gold);
+      border-radius: 14px;
+      box-shadow: var(--shadow-heavy);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      transform-origin: 50% 115%;
+      will-change: transform;
+      display: flex;
+      flex-direction: column;
+    }
+    .swipe-card:active { cursor: grabbing; }
+    .swipe-card.is-returning { transition: transform 0.36s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .swipe-card.is-flying-out { transition: transform 0.38s ease-in, opacity 0.35s ease-in; pointer-events: none; }
+
+    .choice-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 5;
+      padding: 18px 16px 26px;
+      background: linear-gradient(180deg, rgba(12, 10, 8, 0.94) 0%, rgba(12, 10, 8, 0.78) 70%, transparent 100%);
+      color: #fff6e5;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.45;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .choice-overlay.left-choice { text-align: right; border-top: 3px solid #c96a4b; }
+    .choice-overlay.right-choice { text-align: left; border-top: 3px solid #6b9e78; }
+
+    .portrait-frame {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      background: var(--bg-card-inner);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #char-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: portraitBreathe 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes portraitBreathe {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.024) translateY(-3px); }
+    }
+
+    .geometric-placeholder {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #2a221b 25%, #211b15 25%, #211b15 50%, #2a221b 50%, #2a221b 75%, #211b15 75%, #211b15 100%);
+      background-size: 28px 28px;
+      animation: portraitBreathe 4.2s ease-in-out infinite;
+    }
+    .geometric-placeholder.active { display: flex; }
+
+    .geo-filename {
+      font-family: monospace;
+      font-size: 0.76rem;
+      color: var(--text-accent);
+      background: rgba(13, 12, 11, 0.82);
+      padding: 4px 10px;
+      border: 1px dashed var(--border-gold);
+      border-radius: 3px;
+      word-break: break-all;
+    }
+
+    .geo-hint { margin-top: 6px; font-size: 0.72rem; color: var(--text-secondary); font-family: var(--font-sans); }
+
+    .card-footer {
+      height: 46px;
+      background: #171310;
+      border-top: 1px solid var(--border-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+    }
+
+    footer.hud-bottom {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      padding: 8px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-track { width: 100%; height: 3px; background: #2b241d; border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--text-accent); transition: width 0.35s ease; }
+
+    .controls-hint {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+    }
+
+    /* 全屏演出層 */
+    .overlay-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 9, 8, 0.96);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      text-align: center;
+      overflow-y: auto;
+    }
+    .overlay-screen.active { display: flex; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .stele-box {
+      width: 100%;
+      max-width: 440px;
+      background: #161310;
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.95);
+      padding: 24px 20px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cover-art-frame {
+      width: 100%;
+      max-height: 170px;
+      border: 1px solid var(--border-dim);
+      border-radius: 4px;
+      overflow: hidden;
+      display: none;
+    }
+    .cover-art-frame img { width: 100%; height: 170px; object-fit: cover; display: block; }
+
+    .stele-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--danger-red);
+      border: 1px solid var(--danger-red);
+      padding: 3px 12px;
+    }
+    .stele-tag.victory { color: var(--text-accent); border-color: var(--text-accent); }
+
+    .stele-title { font-size: 1.5rem; letter-spacing: 0.14em; }
+
+    .stele-epitaph {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #e6dac3;
+      border-top: 1px solid var(--border-dim);
+      border-bottom: 1px solid var(--border-dim);
+      padding: 12px 6px;
+      white-space: pre-line;
+    }
+
+    .stele-history {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      text-align: left;
+      background: rgba(13, 12, 11, 0.7);
+      padding: 12px 14px;
+      border-left: 3px solid var(--border-gold);
+    }
+
+    .primary-btn {
+      margin-top: 4px;
+      padding: 10px 26px;
+      background: transparent;
+      border: 1px solid var(--text-accent);
+      color: var(--text-accent);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .primary-btn:hover { background: var(--text-accent); color: #120f0c; }
+
+    #act-transition { z-index: 40; background: rgba(10, 9, 8, 0.92); pointer-events: none; }
+
+    .codex-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 84vh;
+      background: #171411;
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: left;
+    }
+    .codex-header { padding: 14px 18px; border-bottom: 1px solid var(--border-dim); display: flex; justify-content: space-between; align-items: center; }
+    .codex-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .codex-section-title { font-size: 0.88rem; color: var(--text-accent); letter-spacing: 0.1em; margin-bottom: 6px; }
+    .ending-card, .fragment-card { background: #211c17; border: 1px solid var(--border-dim); padding: 10px 12px; border-radius: 4px; font-size: 0.85rem; line-height: 1.55; }
+    .ending-card.unlocked { border-color: var(--border-gold); }
+    .fragment-card .frag-meta { font-size: 0.76rem; color: var(--text-accent); margin-bottom: 4px; }
+    .fragment-card .frag-note { margin-top: 6px; font-size: 0.78rem; color: var(--text-secondary); }
+
+    @media (max-height: 680px) {
+      .card-arena { width: 250px; height: 315px; }
+      .dialogue-box { min-height: 92px; }
+      .dialogue-text { font-size: 0.9rem; line-height: 1.55; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="bg-layer">
+      <img id="bg-image" alt="場景背景" />
+      <div id="bg-fallback">
+        <div style="text-align:center; opacity:0.65;">
+          <svg width="160" height="80" viewBox="0 0 160 80" fill="none" stroke="#8c6d46" stroke-width="1.5">
+            <polygon points="10,70 55,22 95,70" />
+            <polygon points="65,70 110,16 150,70" />
+            <line x1="0" y1="70" x2="160" y2="70" />
+          </svg>
+          <div id="bg-fallback-label" class="geo-filename">bg_act1.webp</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-vignette"></div>
+    <div id="danger-pulse"></div>
+
+    <header class="hud-top">
+      <div class="hud-toolbar">
+        <div class="hud-title-group">
+          <span id="hud-game-title">載入中…</span>
+          <span id="hud-card-counter" class="game-badge">0 / 0</span>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-home" class="icon-btn" type="button">首頁</button>
+          <button id="btn-codex" class="icon-btn" type="button">記憶收集簿</button>
+          <button id="btn-mute" class="icon-btn" type="button">音效：開</button>
+        </div>
+      </div>
+      <div id="stats-bar"></div>
+    </header>
+
+    <main class="stage">
+      <div id="chapter-banner" class="chapter-banner">——</div>
+      <section class="dialogue-box">
+        <div id="event-title" class="event-title"></div>
+        <p id="dialogue-text" class="dialogue-text">正在從外部路徑讀取 script.json ……</p>
+      </section>
+
+      <div class="card-arena">
+        <div class="card-deck-base"></div>
+        <article id="swipe-card" class="swipe-card">
+          <div id="overlay-left" class="choice-overlay left-choice"></div>
+          <div id="overlay-right" class="choice-overlay right-choice"></div>
+
+          <div class="portrait-frame">
+            <img id="char-image" alt="人物立繪" />
+            <div id="char-fallback" class="geometric-placeholder">
+              <svg width="92" height="92" viewBox="0 0 100 100" fill="none" style="margin-bottom:12px; opacity:0.85;">
+                <circle cx="50" cy="34" r="18" fill="#8c6d46" />
+                <polygon points="20,90 50,54 80,90" fill="#d4a359" opacity="0.7" />
+                <rect x="14" y="14" width="72" height="72" stroke="#8c6d46" stroke-width="2" />
+              </svg>
+              <div id="char-fallback-file" class="geo-filename">images/char_01.webp</div>
+              <div id="char-fallback-role" class="geo-hint">（外部素材佔位模式）</div>
+            </div>
+          </div>
+          <div id="character-name" class="card-footer">——</div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="hud-bottom">
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <div class="controls-hint">
+        <span>← 左滑抉擇</span>
+        <span>拖曳卡片做出抉擇</span>
+        <span>右滑抉擇 →</span>
+      </div>
+    </footer>
+
+    <!-- 100% 由 script.json 驅動的封面螢幕 -->
+    <section id="title-screen" class="overlay-screen active">
+      <div class="stele-box">
+        <span id="cover-badge" class="stele-tag victory">互動歷史生存劇</span>
+        <div id="cover-art-frame" class="cover-art-frame">
+          <img id="cover-image" alt="封面插畫" />
+        </div>
+        <h1 id="cover-title" class="stele-title">——</h1>
+        <p id="cover-subtitle" class="stele-epitaph"></p>
+        <button id="btn-start" class="primary-btn" type="button">開始推演</button>
+        <button id="btn-open-codex-cover" class="icon-btn" type="button">查閱記憶碎片收集簿</button>
+      </div>
+    </section>
+
+    <section id="act-transition" class="overlay-screen">
+      <div class="stele-box" style="border-style: double;">
+        <span id="trans-act-index" class="stele-tag victory">CHAPTER</span>
+        <h2 id="trans-act-title" class="stele-title">——</h2>
+      </div>
+    </section>
+
+    <!-- 100% 由 script.json 驅動的結局螢幕 -->
+    <section id="ending-screen" class="overlay-screen">
+      <div class="stele-box">
+        <span id="ending-badge" class="stele-tag">結局判定</span>
+        <div id="ending-art-frame" class="cover-art-frame">
+          <img id="ending-image" alt="結局插畫" />
+        </div>
+        <h2 id="ending-title" class="stele-title">——</h2>
+        <p id="ending-epitaph" class="stele-epitaph"></p>
+        <div id="ending-history" class="stele-history"></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+          <button id="btn-restart" class="primary-btn" type="button">重啟推演</button>
+          <button id="btn-ending-codex" class="icon-btn" type="button">查看已收錄碎片</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="codex-modal" class="overlay-screen">
+      <div class="codex-panel">
+        <div class="codex-header">
+          <strong style="color:var(--text-accent); letter-spacing:0.1em;">【記憶碎片與結局圖鑑】</strong>
+          <button id="btn-close-codex" class="icon-btn" type="button">關閉</button>
+        </div>
+        <div class="codex-body" id="codex-body"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * Universal Reigns Survival Engine v2.0 (零硬編碼通用母版)
+     * - 所有標題、指標名稱、死亡閾值、結局定義與插畫路徑皆由外部 script.json 驅動
+     * ============================================================================
+     */
+    const Engine = (() => {
+      // 通用幾何圖標庫（供 script.json 的 stat_definitions.icon 調用）
+      const ICON_LIBRARY = {
+        eye: `<svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 16L6 32l26 16 26-16L32 16zm0 26c-5.52 0-10-4.48-10-10s4.48-10 10-10 10 4.48 10 10-4.48 10-10 10z"/><polygon points="32,24 35,32 32,40 29,32"/></svg>`,
+        sword: `<svg viewBox="0 0 64 64" fill="currentColor"><polygon points="32,6 36,14 35,42 29,42 28,14"/><rect x="20" y="42" width="24" height="5"/><rect x="29.5" y="47" width="5" height="11"/></svg>`,
+        supplies: `<svg viewBox="0 0 64 64" fill="currentColor"><polygon points="24,10 40,10 36,18 28,18"/><polygon points="26,20 38,20 48,36 44,54 20,54 16,36"/></svg>`,
+        scale: `<svg viewBox="0 0 64 64" fill="currentColor"><polygon points="30,10 34,10 34,50 44,54 20,54 30,50"/><rect x="12" y="18" width="40" height="4"/><polygon points="16,22 22,36 10,36"/><polygon points="48,22 54,36 42,36"/></svg>`
+      };
+
+      const state = {
+        script: null,
+        statSchemas: {},
+        endingsCatalog: {},
+        flatCards: [],
+        currentIndex: 0,
+        stats: {},
+        currentBg: "",
+        isLocked: false,
+        isMuted: false,
+        ambientAudio: null,
+        endingAudio: null,
+        endingMusicPath: "",
+        actTransitionTimer: null,
+        choiceTimer: null,
+        storageKey: "reigns_universal_save_v2"
+      };
+
+      const dom = {
+        bgLayer: document.getElementById("bg-layer"),
+        bgImage: document.getElementById("bg-image"),
+        bgFallback: document.getElementById("bg-fallback"),
+        bgFallbackLabel: document.getElementById("bg-fallback-label"),
+        dangerPulse: document.getElementById("danger-pulse"),
+        hudTitle: document.getElementById("hud-game-title"),
+        hudCounter: document.getElementById("hud-card-counter"),
+        statsBar: document.getElementById("stats-bar"),
+        chapterBanner: document.getElementById("chapter-banner"),
+        eventTitle: document.getElementById("event-title"),
+        dialogueText: document.getElementById("dialogue-text"),
+        swipeCard: document.getElementById("swipe-card"),
+        overlayLeft: document.getElementById("overlay-left"),
+        overlayRight: document.getElementById("overlay-right"),
+        charImage: document.getElementById("char-image"),
+        charFallback: document.getElementById("char-fallback"),
+        charFallbackFile: document.getElementById("char-fallback-file"),
+        charFallbackRole: document.getElementById("char-fallback-role"),
+        characterName: document.getElementById("character-name"),
+        progressFill: document.getElementById("progress-fill"),
+        titleScreen: document.getElementById("title-screen"),
+        coverBadge: document.getElementById("cover-badge"),
+        coverArtFrame: document.getElementById("cover-art-frame"),
+        coverImage: document.getElementById("cover-image"),
+        coverTitle: document.getElementById("cover-title"),
+        coverSubtitle: document.getElementById("cover-subtitle"),
+        actTransition: document.getElementById("act-transition"),
+        transActIndex: document.getElementById("trans-act-index"),
+        transActTitle: document.getElementById("trans-act-title"),
+        endingScreen: document.getElementById("ending-screen"),
+        endingBadge: document.getElementById("ending-badge"),
+        endingArtFrame: document.getElementById("ending-art-frame"),
+        endingImage: document.getElementById("ending-image"),
+        endingTitle: document.getElementById("ending-title"),
+        endingEpitaph: document.getElementById("ending-epitaph"),
+        endingHistory: document.getElementById("ending-history"),
+        codexModal: document.getElementById("codex-modal"),
+        codexBody: document.getElementById("codex-body"),
+        btnHome: document.getElementById("btn-home"),
+        btnMute: document.getElementById("btn-mute")
+      };
+
+      function resolveAssetPath(rawPath, folder) {
+        if (!rawPath) return "";
+        if (rawPath.startsWith("http") || rawPath.startsWith("./") || rawPath.startsWith(`${folder}/`)) return rawPath;
+        return `${folder}/${rawPath}`;
+      }
+
+      function playAudio(rawPath, isLoop = false) {
+        if (state.isMuted || !rawPath) return null;
+        try {
+          const audio = new Audio(resolveAssetPath(rawPath, "audio"));
+          audio.loop = isLoop;
+          audio.volume = isLoop ? 0.35 : 0.75;
+          audio.onerror = () => {};
+          audio.play().catch(() => {});
+          return audio;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function loadOptionalImage(imgEl, containerEl, rawPath) {
+        if (!rawPath) {
+          containerEl.style.display = "none";
+          return;
+        }
+        imgEl.onerror = () => { containerEl.style.display = "none"; };
+        imgEl.onload = () => { containerEl.style.display = "block"; };
+        imgEl.src = resolveAssetPath(rawPath, "images");
+      }
+
+      function setBackgroundAsset(rawAsset) {
+        if (!rawAsset || state.currentBg === rawAsset) return;
+        state.currentBg = rawAsset;
+        const fullPath = resolveAssetPath(rawAsset, "images");
+        dom.bgFallback.classList.remove("active");
+        dom.bgImage.style.display = "block";
+        dom.bgImage.onerror = () => {
+          dom.bgImage.style.display = "none";
+          dom.bgFallbackLabel.textContent = fullPath;
+          dom.bgFallback.classList.add("active");
+        };
+        dom.bgImage.src = fullPath;
+      }
+
+      function setCharacterAsset(rawAsset, roleName) {
+        const fullPath = resolveAssetPath(rawAsset, "images");
+        dom.charFallback.classList.remove("active");
+        dom.charImage.style.display = "block";
+        dom.charImage.onerror = () => {
+          dom.charImage.style.display = "none";
+          dom.charFallbackFile.textContent = fullPath;
+          dom.charFallbackRole.textContent = roleName || "角色立繪佔位";
+          dom.charFallback.classList.add("active");
+        };
+        dom.charImage.src = fullPath;
+      }
+
+      // ==========================================================================
+      // 動態解析 Schema（相容現有 script.json 與未來擴展 Schema）
+      // ==========================================================================
+      function normalizeSchemas(data) {
+        const thresholds = data.death_thresholds || {};
+        const customDefs = data.stat_definitions || {};
+        const fallbackIcons = ["eye", "sword", "supplies", "scale"];
+
+        Object.keys(data.initial_stats || {}).forEach((key, idx) => {
+          const def = customDefs[key] || {};
+          // 自動推斷危險方向與預設標籤（向後相容舊版 script.json）
+          const inferredLabel = def.label || (key === "suspicion" ? "丞相猜忌" : key === "win_rate" ? "曹軍勝算" : key);
+          const maxVal = def.max_threshold ?? thresholds[`${key}_max`] ?? (key === "win_rate" ? null : 100);
+          const minVal = def.min_threshold ?? thresholds[`${key}_min`] ?? (key === "suspicion" ? null : 0);
+          const iconSvg = ICON_LIBRARY[def.icon] || def.svg || ICON_LIBRARY[fallbackIcons[idx % fallbackIcons.length]];
+
+          state.statSchemas[key] = { key, label: inferredLabel, maxVal, minVal, svg: iconSvg };
+        });
+
+        // 動態解析結局清單
+        if (data.endings) {
+          state.endingsCatalog = data.endings;
+        } else {
+          state.endingsCatalog = {
+            ending_suspicion: { id: "ending_suspicion", badge: "結局一・即時死亡", title: "伴君如虎・轅門梟首", image: "images/end_bad.webp", isVictory: false },
+            ending_win_rate: { id: "ending_win_rate", badge: "結局二・即時死亡", title: "赤壁灰飛・亂軍殞命", image: "images/end_normal.webp", isVictory: false },
+            ending_true: { id: "ending_true", badge: "結局三・改寫歷史", title: "踏平柴桑・一統江東", image: "images/end_true.webp", isVictory: true }
+          };
+        }
+      }
+
+      // ==========================================================================
+      // localStorage 收集簿
+      // ==========================================================================
+      function getSaveData() {
+        try {
+          const raw = localStorage.getItem(state.storageKey);
+          return raw ? JSON.parse(raw) : { endings: {}, fragments: {} };
+        } catch (e) {
+          return { endings: {}, fragments: {} };
+        }
+      }
+
+      function recordUnlock(endingId, card, dirKey, choiceObj) {
+        const save = getSaveData();
+        if (endingId && state.endingsCatalog[endingId]) {
+          save.endings[endingId] = { ...state.endingsCatalog[endingId] };
+        }
+        if (card && choiceObj && choiceObj.memory_fragment) {
+          save.fragments[`${card.event_id}_${dirKey}`] = {
+            event_id: card.event_id,
+            event_title: card.event_title,
+            choice_text: choiceObj.text,
+            last_words: choiceObj.memory_fragment.last_words,
+            historical_note: choiceObj.memory_fragment.historical_note
+          };
+        }
+        try { localStorage.setItem(state.storageKey, JSON.stringify(save)); } catch (e) {}
+      }
+
+      function renderCodexModal() {
+        const save = getSaveData();
+        const totalEndings = Object.keys(state.endingsCatalog).length;
+        const totalFrags = state.flatCards.length * 2;
+        const unlockedFrags = Object.values(save.fragments);
+
+        let html = `<div><div class="codex-section-title">一、已達成結局圖鑑（${Object.keys(save.endings).length} / ${totalEndings}）</div>`;
+        Object.values(state.endingsCatalog).forEach((end) => {
+          const unlocked = Boolean(save.endings[end.id]);
+          html += `
+            <div class="ending-card ${unlocked ? "unlocked" : ""}" style="margin-bottom:8px;">
+              <strong>${unlocked ? end.title : "？？？【尚未解鎖】"}</strong>
+              <span style="float:right; font-size:0.75rem; color:${unlocked ? "var(--text-accent)" : "var(--text-secondary)"};">
+                ${unlocked ? end.badge : "未達成"}
+              </span>
+            </div>`;
+        });
+        html += `</div><div><div class="codex-section-title">二、記憶碎片檔案（${unlockedFrags.length} / ${totalFrags}）</div>`;
+        if (unlockedFrags.length === 0) {
+          html += `<p style="font-size:0.84rem; color:var(--text-secondary);">尚未收錄任何碎片。觸發任意結局皆會永久銘刻該抉擇的殘碑記錄。</p>`;
+        } else {
+          unlockedFrags.forEach((frag) => {
+            html += `
+              <div class="fragment-card" style="margin-bottom:10px;">
+                <div class="frag-meta">${frag.event_id} ${frag.event_title} ｜ 抉擇：${frag.choice_text}</div>
+                <div>「${frag.last_words}」</div>
+                <div class="frag-note">${frag.historical_note}</div>
+              </div>`;
+          });
+        }
+        html += `</div>`;
+        dom.codexBody.innerHTML = html;
+      }
+
+      // ==========================================================================
+      // 指標渲染與動態閾值預警
+      // ==========================================================================
+      function buildStatsBar() {
+        dom.statsBar.innerHTML = "";
+        Object.values(state.statSchemas).forEach((schema) => {
+          const item = document.createElement("div");
+          item.className = "stat-item";
+          item.dataset.statKey = schema.key;
+          item.innerHTML = `
+            <div class="stat-gauge">
+              <div class="stat-icon-bg">${schema.svg}</div>
+              <div class="stat-icon-fill" id="fill-${schema.key}">${schema.svg}</div>
+            </div>
+            <span class="stat-label">${schema.label}</span>
+          `;
+          dom.statsBar.appendChild(item);
+        });
+        updateStatsVisuals();
+      }
+
+      function updateStatsVisuals() {
+        let isCritical = false;
+        Object.entries(state.stats).forEach(([key, val]) => {
+          const schema = state.statSchemas[key];
+          const clamped = Math.max(0, Math.min(100, val));
+          const fillEl = document.getElementById(`fill-${key}`);
+          const itemEl = dom.statsBar.querySelector(`[data-stat-key="${key}"]`);
+          if (fillEl) fillEl.style.clipPath = `inset(${100 - clamped}% 0 0 0)`;
+
+          if (itemEl && schema) {
+            const nearMax = schema.maxVal !== null && clamped >= schema.maxVal - 20;
+            const nearMin = schema.minVal !== null && clamped <= schema.minVal + 20;
+            itemEl.classList.toggle("warn-danger", nearMax || nearMin);
+            if (nearMax || nearMin) isCritical = true;
+          }
+        });
+
+        dom.dangerPulse.classList.toggle("critical", isCritical);
+        if (isCritical) playAudio("audio/stat_warn.mp3", false);
+      }
+
+      // ==========================================================================
+      // 關卡流轉與動態死亡判定
+      // ==========================================================================
+      function startNewRun() {
+        clearTimeout(state.actTransitionTimer);
+        clearTimeout(state.choiceTimer);
+        state.actTransitionTimer = null;
+        state.choiceTimer = null;
+        state.currentIndex = 0;
+        state.stats = Object.fromEntries(
+          Object.entries(state.script.initial_stats || {}).map(([key, value]) =>
+            [key, typeof value === "number" && Number.isFinite(value)
+              ? Math.max(0, Math.min(100, value))
+              : 0]
+          )
+        );
+        state.isLocked = false;
+        state.currentBg = "";
+        dom.titleScreen.classList.remove("active");
+        dom.endingScreen.classList.remove("active");
+        dom.actTransition.classList.remove("active");
+
+        if (state.endingAudio) {
+          state.endingAudio.pause();
+          state.endingAudio = null;
+        }
+        state.endingMusicPath = "";
+
+        if (!state.ambientAudio) {
+          state.ambientAudio = playAudio("audio/ambient_loop.mp3", true);
+        } else if (!state.isMuted) {
+          state.ambientAudio.play().catch(() => {});
+        }
+        updateStatsVisuals();
+        renderCurrentCard(true);
+      }
+
+      function returnToTitle() {
+        clearTimeout(state.actTransitionTimer);
+        clearTimeout(state.choiceTimer);
+        state.actTransitionTimer = null;
+        state.choiceTimer = null;
+        state.currentIndex = 0;
+        state.stats = Object.fromEntries(
+          Object.entries(state.script.initial_stats || {}).map(([key, value]) =>
+            [key, typeof value === "number" && Number.isFinite(value)
+              ? Math.max(0, Math.min(100, value))
+              : 0]
+          )
+        );
+        state.isLocked = false;
+        state.currentBg = "";
+        dom.titleScreen.classList.add("active");
+        dom.actTransition.classList.remove("active");
+        dom.endingScreen.classList.remove("active");
+        dom.swipeCard.className = "swipe-card";
+        dom.swipeCard.style.transform = "translate3d(0,0,0) rotate(0deg)";
+        dom.swipeCard.style.opacity = "1";
+        dom.bgLayer.style.transform = "translate3d(0, 0, 0)";
+        dom.overlayLeft.style.opacity = "0";
+        dom.overlayRight.style.opacity = "0";
+        dom.hudCounter.textContent = `0 / ${state.flatCards.length}`;
+        dom.progressFill.style.width = "0%";
+
+        if (state.endingAudio) {
+          state.endingAudio.pause();
+          state.endingAudio = null;
+        }
+        state.endingMusicPath = "";
+        if (!state.isMuted && state.ambientAudio) state.ambientAudio.play().catch(() => {});
+        updateStatsVisuals();
+      }
+
+      function renderCurrentCard(showActBanner = false) {
+        const card = state.flatCards[state.currentIndex];
+        if (!card) return;
+
+        setBackgroundAsset(card._chapterBg);
+        dom.chapterBanner.textContent = card._chapterTitle;
+        dom.hudCounter.textContent = `${state.currentIndex + 1} / ${state.flatCards.length}`;
+        dom.progressFill.style.width = `${(state.currentIndex / state.flatCards.length) * 100}%`;
+
+        dom.eventTitle.textContent = card.event_title;
+        dom.dialogueText.textContent = card.dialogue;
+        dom.characterName.textContent = card.character_name;
+        dom.overlayLeft.textContent = card.choices.left.text;
+        dom.overlayRight.textContent = card.choices.right.text;
+        setCharacterAsset(card.character_asset, card.character_name);
+
+        dom.swipeCard.className = "swipe-card";
+        dom.swipeCard.style.transform = "translate3d(0,0,0) rotate(0deg)";
+        dom.swipeCard.style.opacity = "1";
+        dom.overlayLeft.style.opacity = "0";
+        dom.overlayRight.style.opacity = "0";
+
+        if (showActBanner) {
+          dom.transActIndex.textContent = `第 ${card._actNumber} 幕`;
+          dom.transActTitle.textContent = card._chapterTitle;
+          dom.actTransition.classList.add("active");
+          clearTimeout(state.actTransitionTimer);
+          state.actTransitionTimer = setTimeout(() => {
+            dom.actTransition.classList.remove("active");
+            state.actTransitionTimer = null;
+          }, 1200);
+        }
+      }
+
+      function commitChoice(direction) {
+        if (state.isLocked) return;
+        state.isLocked = true;
+
+        const card = state.flatCards[state.currentIndex];
+        const choice = card.choices[direction];
+        dom.bgLayer.style.transform = "translate3d(0, 0, 0)";
+        dom.overlayLeft.style.opacity = "0";
+        dom.overlayRight.style.opacity = "0";
+        dom.swipeCard.classList.remove("is-returning");
+
+        playAudio("audio/card_drop.mp3");
+        if (choice.audio_sfx) playAudio(choice.audio_sfx);
+
+        const flyX = direction === "left" ? -window.innerWidth * 0.95 : window.innerWidth * 0.95;
+        dom.swipeCard.classList.add("is-flying-out");
+        dom.swipeCard.style.transform = `translate3d(${flyX}px, 60px, 0) rotate(${direction === "left" ? -28 : 28}deg)`;
+        dom.swipeCard.style.opacity = "0";
+
+        Object.entries(choice.stat_changes || {}).forEach(([k, delta]) => {
+          if (typeof state.stats[k] === "number") {
+            if (typeof delta === "number" && Number.isFinite(delta)) {
+              state.stats[k] = Math.max(0, Math.min(100, state.stats[k] + delta));
+            }
+          }
+        });
+        updateStatsVisuals();
+
+        // 套用數值後立即掃描死亡閾值，不等待飛卡動畫結束。
+        for (const schema of Object.values(state.statSchemas)) {
+          const val = state.stats[schema.key];
+          if (schema.maxVal !== null && val >= schema.maxVal) {
+            triggerEnding(`ending_${schema.key}`, card, direction, choice);
+            return;
+          }
+          if (schema.minVal !== null && val <= schema.minVal) {
+            triggerEnding(`ending_${schema.key}`, card, direction, choice);
+            return;
+          }
+        }
+
+        if (choice.instant_death === true) {
+          const firstBad = Object.values(state.endingsCatalog).find((e) => !e.isVictory)?.id || "ending_suspicion";
+          triggerEnding(firstBad, card, direction, choice);
+          return;
+        }
+
+        state.choiceTimer = setTimeout(() => {
+          state.choiceTimer = null;
+          const prevAct = card._chapterId;
+          state.currentIndex += 1;
+
+          if (state.currentIndex >= state.flatCards.length) {
+            dom.progressFill.style.width = "100%";
+            const trueEndId = Object.values(state.endingsCatalog).find((e) => e.isVictory)?.id || "ending_true";
+            triggerEnding(trueEndId, card, direction, choice);
+            return;
+          }
+
+          const nextCard = state.flatCards[state.currentIndex];
+          state.isLocked = false;
+          renderCurrentCard(nextCard._chapterId !== prevAct);
+        }, 360);
+      }
+
+      function triggerEnding(endingId, card, direction, choice) {
+        const meta = state.endingsCatalog[endingId] || Object.values(state.endingsCatalog)[0];
+        recordUnlock(meta.id, card, direction, choice);
+
+        if (!meta.isVictory) playAudio("audio/death_strike.mp3");
+
+        if (state.ambientAudio) state.ambientAudio.pause();
+        if (state.endingAudio) state.endingAudio.pause();
+
+        const endingMusic = {
+          ending_suspicion: "audio/end_bad.mp3",
+          ending_win_rate: "audio/end_normal.mp3",
+          ending_true: "audio/end_true.mp3"
+        };
+        state.endingMusicPath = endingMusic[meta.id] || "audio/end_bad.mp3";
+        state.endingAudio = playAudio(state.endingMusicPath, true);
+
+        dom.endingBadge.textContent = meta.isVictory
+          ? `${meta.badge}（全 ${state.flatCards.length} 幕通關）`
+          : `${meta.badge}（止步於第 ${state.currentIndex + 1} 題）`;
+        dom.endingBadge.className = meta.isVictory ? "stele-tag victory" : "stele-tag";
+        dom.endingTitle.textContent = meta.title;
+        loadOptionalImage(dom.endingImage, dom.endingArtFrame, meta.image);
+
+        const frag = choice.memory_fragment || {};
+        dom.endingEpitaph.textContent = frag.last_words || "";
+        dom.endingHistory.textContent = frag.historical_note || "";
+        dom.endingScreen.classList.add("active");
+      }
+
+      // ==========================================================================
+      // 手勢交互
+      // ==========================================================================
+      function bindSwipeGestures() {
+        let isDragging = false, activePointerId = null;
+        let startX = 0, startY = 0, currentX = 0, currentY = 0, lastPreviewDir = null;
+        const SWIPE_THRESHOLD = 92, PREVIEW_THRESHOLD = 24;
+
+        dom.swipeCard.addEventListener("pointerdown", (e) => {
+          if (state.isLocked) return;
+          if (e.isPrimary === false || (e.pointerType === "mouse" && e.button !== 0)) return;
+          isDragging = true;
+          activePointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          currentX = 0;
+          currentY = 0;
+          lastPreviewDir = null;
+          dom.swipeCard.classList.remove("is-returning");
+          try { dom.swipeCard.setPointerCapture(e.pointerId); } catch (e) {}
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging || state.isLocked || e.pointerId !== activePointerId) return;
+          currentX = e.clientX - startX;
+          currentY = e.clientY - startY;
+          const deltaY = (e.clientY - startY) * 0.22;
+          dom.swipeCard.style.transform = `translate3d(${currentX}px, ${deltaY}px, 0) rotate(${currentX * 0.065}deg)`;
+          dom.bgLayer.style.transform = `translate3d(${Math.max(-18, Math.min(18, -currentX * 0.05))}px, 0, 0)`;
+
+          const ratio = Math.min(1, Math.abs(currentX) / SWIPE_THRESHOLD);
+          const horizontalDrag = Math.abs(currentX) > Math.abs(currentY);
+          if (horizontalDrag && currentX < -PREVIEW_THRESHOLD) {
+            dom.overlayLeft.style.opacity = ratio.toFixed(2);
+            dom.overlayRight.style.opacity = "0";
+            if (lastPreviewDir !== "left") {
+              lastPreviewDir = "left";
+              playAudio("audio/card_swipe.mp3");
+            }
+          } else if (horizontalDrag && currentX > PREVIEW_THRESHOLD) {
+            dom.overlayRight.style.opacity = ratio.toFixed(2);
+            dom.overlayLeft.style.opacity = "0";
+            if (lastPreviewDir !== "right") {
+              lastPreviewDir = "right";
+              playAudio("audio/card_swipe.mp3");
+            }
+          } else {
+            dom.overlayLeft.style.opacity = "0";
+            dom.overlayRight.style.opacity = "0";
+            if (lastPreviewDir !== null) {
+              lastPreviewDir = null;
+            }
+          }
+        });
+
+        const endDrag = (e, cancelled = false) => {
+          if (!isDragging || (e && activePointerId !== null && e.pointerId !== activePointerId)) return;
+          isDragging = false;
+          const pointerId = activePointerId;
+          activePointerId = null;
+          try {
+            if (pointerId !== null && dom.swipeCard.hasPointerCapture(pointerId)) {
+              dom.swipeCard.releasePointerCapture(pointerId);
+            }
+          } catch (e) {}
+          lastPreviewDir = null;
+          dom.bgLayer.style.transform = "translate3d(0, 0, 0)";
+          const horizontalSwipe = Math.abs(currentX) > Math.abs(currentY);
+          if (!cancelled && horizontalSwipe && currentX <= -SWIPE_THRESHOLD) commitChoice("left");
+          else if (!cancelled && horizontalSwipe && currentX >= SWIPE_THRESHOLD) commitChoice("right");
+          else {
+            dom.swipeCard.classList.add("is-returning");
+            dom.swipeCard.style.transform = "translate3d(0,0,0) rotate(0deg)";
+            dom.overlayLeft.style.opacity = "0";
+            dom.overlayRight.style.opacity = "0";
+          }
+        };
+
+        window.addEventListener("pointerup", (e) => endDrag(e, false));
+        window.addEventListener("pointercancel", (e) => endDrag(e, true));
+        dom.swipeCard.addEventListener("lostpointercapture", (e) => {
+          if (isDragging && e.pointerId === activePointerId) endDrag(e, true);
+        });
+        window.addEventListener("blur", () => {
+          if (isDragging) endDrag(null, true);
+        });
+        window.addEventListener("keydown", (e) => {
+          if (state.isLocked || dom.titleScreen.classList.contains("active") ||
+              dom.endingScreen.classList.contains("active") || dom.codexModal.classList.contains("active")) return;
+          if (e.key === "ArrowLeft") commitChoice("left");
+          if (e.key === "ArrowRight") commitChoice("right");
+        });
+      }
+
+      async function init() {
+        try {
+          const response = await fetch("./script.json", { cache: "no-store" });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          state.script = data;
+          state.storageKey = `reigns_codex_${data.game_title || "game"}_v2`;
+
+          normalizeSchemas(data);
+
+          state.flatCards = [];
+          (data.acts || []).forEach((act, idx) => {
+            const info = act.chapter_info || {};
+            (act.cards || []).forEach((card) => {
+              state.flatCards.push({
+                ...card,
+                _actNumber: idx + 1,
+                _chapterId: info.chapter_id || `act_${idx + 1}`,
+                _chapterTitle: info.chapter_title || `第 ${idx + 1} 幕`,
+                _chapterBg: card.chapter || info.background_asset || `bg_act${idx + 1}.webp`
+              });
+            });
+          });
+
+          // 從 script.json 讀取封面資訊（若無則平滑退回預設通用文案）
+          const meta = data.meta || {};
+          document.title = data.game_title || "互動歷史生存遊戲";
+          dom.hudTitle.textContent = data.game_title || "生存推演";
+          dom.coverTitle.textContent = data.game_title || "未命名劇本";
+          dom.coverBadge.textContent = meta.badge || `共 ${data.total_acts || state.flatCards.length} 幕互動劇`;
+          dom.coverSubtitle.textContent = meta.subtitle || `全劇共 ${state.flatCards.length} 道生死抉擇。\n左滑或右滑決定命運走向，任何一項指標失衡皆會立即終結。`;
+          loadOptionalImage(dom.coverImage, dom.coverArtFrame, meta.cover_image || "images/cover.webp");
+
+          state.stats = Object.fromEntries(
+            Object.entries(data.initial_stats || {}).map(([key, value]) =>
+              [key, typeof value === "number" && Number.isFinite(value)
+                ? Math.max(0, Math.min(100, value))
+                : 0]
+            )
+          );
+          buildStatsBar();
+
+          document.getElementById("btn-start").addEventListener("click", startNewRun);
+          document.getElementById("btn-restart").addEventListener("click", startNewRun);
+          dom.btnHome.addEventListener("click", returnToTitle);
+          const openCodex = () => { renderCodexModal(); dom.codexModal.classList.add("active"); };
+          document.getElementById("btn-codex").addEventListener("click", openCodex);
+          document.getElementById("btn-open-codex-cover").addEventListener("click", openCodex);
+          document.getElementById("btn-ending-codex").addEventListener("click", openCodex);
+          document.getElementById("btn-close-codex").addEventListener("click", () => dom.codexModal.classList.remove("active"));
+
+          dom.btnMute.addEventListener("click", () => {
+            state.isMuted = !state.isMuted;
+            dom.btnMute.textContent = state.isMuted ? "音效：關" : "音效：開";
+            if (state.isMuted) {
+              if (state.ambientAudio) state.ambientAudio.pause();
+              if (state.endingAudio) state.endingAudio.pause();
+            } else if (dom.endingScreen.classList.contains("active")) {
+              if (!state.endingAudio && state.endingMusicPath) {
+                state.endingAudio = playAudio(state.endingMusicPath, true);
+              } else if (state.endingAudio) {
+                state.endingAudio.play().catch(() => {});
+              }
+            } else if (state.ambientAudio) {
+              state.ambientAudio.play().catch(() => {});
+            }
+          });
+
+          bindSwipeGestures();
+        } catch (err) {
+          dom.dialogueText.innerHTML = `<span style="color:#e05348;">無法載入 ./script.json（${err.message}）</span>`;
+        }
+      }
+
+      return { init };
+    })();
+
+    window.addEventListener("DOMContentLoaded", Engine.init);
+  </script>
+</body>
+</html>

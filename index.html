@@ -454,6 +454,135 @@
     }
     .primary-btn:hover { background: var(--text-accent); color: #120f0c; }
 
+    .tutorial-box { gap: 16px; }
+    .tutorial-instruction {
+      max-width: 380px;
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .tutorial-demo {
+      position: relative;
+      width: min(250px, 72vw);
+      height: 276px;
+      margin: 8px 0 2px;
+      perspective: 900px;
+    }
+    .tutorial-stats {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 50%;
+      display: flex;
+      gap: 24px;
+      transform: translateX(-50%);
+    }
+    .tutorial-stat {
+      color: var(--text-secondary);
+      font: 0.68rem var(--font-sans);
+      white-space: nowrap;
+    }
+    .tutorial-demo-card {
+      position: absolute;
+      inset: 30px 0 0;
+      overflow: hidden;
+      border: 2px solid var(--border-gold);
+      border-radius: 12px;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-heavy);
+      transform-origin: 50% 110%;
+      animation: tutorialCardSwipe 4.8s ease-in-out infinite;
+    }
+    .tutorial-demo-portrait {
+      position: absolute;
+      inset: 0 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(145deg, #33271c, #171310);
+    }
+    .tutorial-demo-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tutorial-demo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      background: repeating-linear-gradient(135deg, #2a221b 0 14px, #211b15 14px 28px);
+    }
+    .tutorial-demo-fallback.active { display: flex; }
+    .tutorial-demo-name {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-top: 1px solid var(--border-dim);
+      background: #171310;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+    }
+    .tutorial-choice {
+      position: absolute;
+      top: 10px;
+      z-index: 2;
+      padding: 5px 8px;
+      border-radius: 3px;
+      background: rgba(13, 12, 11, 0.88);
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0;
+      animation: tutorialChoicePreview 4.8s ease-in-out infinite;
+    }
+    .tutorial-choice-left {
+      left: 8px;
+      border-left: 2px solid #c96a4b;
+      color: #f0ad91;
+    }
+    .tutorial-choice-right {
+      right: 8px;
+      border-right: 2px solid #6b9e78;
+      color: #b7d8bd;
+      animation-name: tutorialChoicePreviewRight;
+    }
+    .tutorial-finger {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      left: 50%;
+      width: 48px;
+      height: 58px;
+      filter: drop-shadow(0 0 8px rgba(255, 218, 145, 0.95));
+      pointer-events: none;
+      animation: tutorialFingerSwipe 4.8s ease-in-out infinite;
+    }
+    @keyframes tutorialCardSwipe {
+      0%, 12%, 100% { transform: translateX(0) rotate(0deg); }
+      34%, 46% { transform: translateX(-38px) rotate(-12deg); }
+      62%, 74% { transform: translateX(38px) rotate(12deg); }
+    }
+    @keyframes tutorialFingerSwipe {
+      0%, 12%, 100% { transform: translate(-50%, -50%); }
+      34%, 46% { transform: translate(calc(-50% - 38px), -50%) rotate(-12deg); }
+      62%, 74% { transform: translate(calc(-50% + 38px), -50%) rotate(12deg); }
+    }
+    @keyframes tutorialChoicePreview {
+      0%, 14%, 100% { opacity: 0; }
+      24%, 46% { opacity: 1; }
+      58% { opacity: 0; }
+    }
+    @keyframes tutorialChoicePreviewRight {
+      0%, 52%, 100% { opacity: 0; }
+      62%, 78% { opacity: 1; }
+    }
     #act-transition { z-index: 40; background: rgba(10, 9, 8, 0.92); pointer-events: none; }
 
     .codex-panel {
@@ -569,6 +698,41 @@
       </div>
     </section>
 
+    <section id="tutorial-screen" class="overlay-screen">
+      <div class="stele-box tutorial-box">
+        <span class="stele-tag victory">推演方式</span>
+        <div class="tutorial-demo" aria-hidden="true">
+          <div class="tutorial-stats">
+            <span class="tutorial-stat" data-stat-key="suspicion">猜忌值</span>
+            <span class="tutorial-stat" data-stat-key="win_rate">勝算度</span>
+          </div>
+          <div class="tutorial-demo-card">
+            <div class="tutorial-demo-portrait">
+              <img src="images/char_05.webp" alt="" onerror="this.style.display='none'; this.nextElementSibling.classList.add('active');" />
+              <div class="tutorial-demo-fallback">
+                <svg width="112" height="132" viewBox="0 0 112 132" fill="none" aria-hidden="true">
+                  <circle cx="56" cy="38" r="22" fill="#8c6d46" />
+                  <polygon points="18,122 56,66 94,122" fill="#d4a359" opacity="0.78" />
+                  <polygon points="28,122 56,78 84,122" fill="#5b4430" />
+                  <rect x="14" y="12" width="84" height="108" stroke="#8c6d46" stroke-width="2" />
+                  <path d="M14 30h12M86 30h12M14 102h12M86 102h12" stroke="#d4a359" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+            <div class="tutorial-choice tutorial-choice-left">左：安撫百姓</div>
+            <div class="tutorial-choice tutorial-choice-right">右：整軍備戰</div>
+            <div class="tutorial-demo-name">人物抉擇</div>
+          </div>
+          <svg class="tutorial-finger" viewBox="0 0 48 58" fill="none">
+            <path d="M18 29V11a4 4 0 0 1 8 0v13-7a4 4 0 0 1 8 0v9-5a4 4 0 0 1 8 0v17c0 9-6 15-15 15h-3c-6 0-10-3-13-8L4 34a4 4 0 0 1 6-5l8 7" fill="#f3d9ae" stroke="#fff1d2" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="24" cy="23" r="21" stroke="#ffd98f" stroke-opacity="0.72" stroke-width="2" />
+          </svg>
+        </div>
+        <p class="tutorial-instruction">按住中間人物卡片往左或往右拖曳（電腦亦可用 ← / → 鍵），鬆手即作決定。玩家需要回答所有問題，並使『猜忌值』與『勝算度』兩個數值保持平衡（猜忌不可爆滿、勝算不可歸零），才能助曹軍改寫歷史，打贏赤壁之戰。</p>
+        <button id="btn-tutorial-continue" class="primary-btn" type="button">我明白了，入帳聽令</button>
+      </div>
+    </section>
+
     <section id="act-transition" class="overlay-screen">
       <div class="stele-box" style="border-style: double;">
         <span id="trans-act-index" class="stele-tag victory">CHAPTER</span>
@@ -660,6 +824,7 @@
         characterName: document.getElementById("character-name"),
         progressFill: document.getElementById("progress-fill"),
         titleScreen: document.getElementById("title-screen"),
+        tutorialScreen: document.getElementById("tutorial-screen"),
         coverBadge: document.getElementById("cover-badge"),
         coverArtFrame: document.getElementById("cover-art-frame"),
         coverImage: document.getElementById("cover-image"),
@@ -1164,6 +1329,7 @@
         });
         window.addEventListener("keydown", (e) => {
           if (state.isLocked || dom.titleScreen.classList.contains("active") ||
+              dom.tutorialScreen.classList.contains("active") ||
               dom.endingScreen.classList.contains("active") || dom.codexModal.classList.contains("active")) return;
           if (e.key === "ArrowLeft") commitChoice("left");
           if (e.key === "ArrowRight") commitChoice("right");
@@ -1212,7 +1378,14 @@
           );
           buildStatsBar();
 
-          document.getElementById("btn-start").addEventListener("click", startNewRun);
+          document.getElementById("btn-start").addEventListener("click", () => {
+            dom.titleScreen.classList.remove("active");
+            dom.tutorialScreen.classList.add("active");
+          });
+          document.getElementById("btn-tutorial-continue").addEventListener("click", () => {
+            dom.tutorialScreen.classList.remove("active");
+            startNewRun();
+          });
           document.getElementById("btn-restart").addEventListener("click", startNewRun);
           dom.btnHome.addEventListener("click", returnToTitle);
           const openCodex = () => { renderCodexModal(); dom.codexModal.classList.add("active"); };
